@@ -124,7 +124,7 @@ def render_header(active_key: str) -> str:
       <div>
         <div class="mega-col-title" {t('实时回放', 'Live Replay')}</div>
         <a class="mega-link" href="index.html#live-replay">
-          <strong {t('RUN-123 同步数据回放', 'RUN-123 Sync Replay')}</strong>
+          <strong {t('同步数据回放', 'Live Sync Replay')}</strong>
           <span {t('27 关节骨架、SMPL 点云、50 标点与足底力', 'Skeleton, SMPL points, 50 markers & GRF')}</span>
         </a>
       </div>
@@ -587,7 +587,7 @@ def replay_widget_html() -> str:
       <div class="replay-bar">
         <div class="replay-bar-title">
           <span class="eyebrow-dot"></span>
-          <span {t('RUN-123 同步数据回放', 'RUN-123 Live Sync Replay')}</span>
+          <span {t('同步数据回放', 'Live Sync Replay')}</span>
         </div>
         <a class="text-link" style="font-size:13.5px" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener" {t('前往 KINEFORCE ↗', 'Open KINEFORCE ↗')}</a>
       </div>
@@ -949,7 +949,7 @@ def home_pipeline_html() -> str:
           <div class="replay-bar">
             <div class="replay-bar-title">
               <span class="eyebrow-dot"></span>
-              <span {t('RUN-123 同步数据回放', 'RUN-123 Live Sync Replay')}</span>
+              <span {t('同步数据回放', 'Live Sync Replay')}</span>
             </div>
             <a class="text-link" style="font-size:13.5px" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener" {t('前往 KINEFORCE ↗', 'Open KINEFORCE ↗')}</a>
           </div>
@@ -1487,7 +1487,7 @@ def build_all():
     <section class="page-hero">
       <div class="wrap">
         <h1 {t('高质量数据管线', 'High-Quality Data Pipeline')}</h1>
-        <p class="lead" {t('端到端自动化处理、六维物理质量体系、五层数据交付与 RUN-123 实时回放。', '6-stage processing, 6 physics QA pillars, 5 standardized layers, and RUN-123 live sync replay.')}</p>
+        <p class="lead" {t('端到端自动化处理、六维物理质量体系、五层数据交付与实时同步回放。', '6-stage processing, 6 physics QA pillars, 5 standardized layers, and live sync replay.')}</p>
       </div>
     </section>
     {pipeline_section_html()}
