@@ -338,7 +338,7 @@ def render_footer() -> str:
 
     <div class="footer-bottom">
       <span {t('© 2026 南京佰赛睿智能科技有限公司', '© 2026 Nanjing BSR Intelligence Technology Co., Ltd.')}</span>
-      <span {t('隐私政策 · LRDT 物理 AI 真值数据与性能评测', 'Privacy · LRDT Physical AI Ground Truth &amp; Evaluation', html=True)}</span>
+      <a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026107241号-1</a>
     </div>
   </div>
 </footer>
