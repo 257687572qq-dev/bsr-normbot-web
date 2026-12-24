@@ -1,489 +1,367 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="南京佰赛睿智能科技有限公司 — 物理 AI 真值数据与性能评测平台，提供场景化实验底座、高质量数据管线、NMIT 评价体系、KINEFORCE 数据库、LRTS 与 NMDS 系统方案。">
-  <link rel="icon" type="image/png" href="assets/bsr-favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>数据管线 · 佰赛睿</title>
-  <link rel="stylesheet" href="assets/site.css?v=176cd21c">
-  
+  <link rel="icon" type="image/png" href="assets/bsr-favicon.png">
+  <link rel="apple-touch-icon" href="assets/bsr-favicon.png">
+  <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/tokens.css?v=4a0898a6">
+  <link rel="stylesheet" href="assets/site.css?v=79d75862">
 </head>
 <body data-title-zh="数据管线 · 佰赛睿" data-title-en="Pipeline · BSR">
-
+  
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="BSR 佰赛睿">
+    <a class="brand" href="index.html" aria-label="BSR 佰赛睿首页">
       <img src="assets/logo.svg" alt="BSR 佰赛睿">
     </a>
 
     <nav class="nav-primary" aria-label="主导航">
-      <div class="nav-item" data-mega="testbed">
-        <a class="nav-trigger" href="index.html#lab"><span data-zh="实验底座" data-en="Testbed">实验底座</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-item" data-mega="lrdt">
+        <a class="nav-trigger current" aria-current="page" href="index.html#lab">LRDT</a>
       </div>
-      <div class="nav-item" data-mega="pipeline">
-        <a class="nav-trigger current" href="index.html#pipeline"><span data-zh="数据管线" data-en="Pipeline">数据管线</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-item" data-mega="nmds">
+        <a class="nav-trigger" href="nmds.html">NMDS</a>
       </div>
-      <div class="nav-item" data-mega="evaluation">
-        <a class="nav-trigger" href="index.html#evaluation"><span data-zh="评价体系" data-en="Evaluation">评价体系</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="nav-item" data-mega="services">
-        <a class="nav-trigger" href="index.html#services"><span data-zh="服务" data-en="Services">服务</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="nav-item" data-mega="cases">
-        <a class="nav-trigger" href="index.html#cases"><span data-zh="客户案例" data-en="Customers">客户案例</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="nav-item" data-mega="solutions">
-        <a class="nav-trigger" href="index.html#solutions"><span data-zh="方案" data-en="Solutions">方案</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="nav-item" data-mega="about">
-        <a class="nav-trigger" href="index.html#about"><span data-zh="关于我们" data-en="Company">关于我们</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-item" data-mega="kineforce">
+        <a class="nav-trigger" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener"><span>BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
       </div>
     </nav>
 
     <div class="header-actions">
-      <div class="lang-pill" role="group" aria-label="Language">
-        <button type="button" data-lang="zh" class="active">中</button>
+      <div class="lang-pill" role="group" aria-label="语言切换">
+        <button type="button" class="active" data-lang="zh">中</button>
         <button type="button" data-lang="en">EN</button>
       </div>
-      <a class="btn btn-dark btn-sm header-cta" href="index.html#contact" data-zh="联系我们" data-en="Contact Us">联系我们</a>
-      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="菜单" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      <a class="btn btn-dark btn-sm header-cta" href="#contact" data-zh="联系我们" data-en="Contact">联系我们</a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="展开导航菜单" aria-expanded="false">
+        <span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<div class="mega-backdrop" id="megaBackdrop"></div>
-<div class="mega-panel" id="megaPanel">
-  <div class="wrap">
-    <div class="mega-body mega-grid-2" data-mega="testbed">
-      <div>
-        <div class="mega-col-title" data-zh="实验空间" data-en="Testbed">实验空间</div>
-        <a class="mega-link" href="index.html#lab">
-          <strong data-zh="3D 实验室导览" data-en="3D Lab Tour">3D 实验室导览</strong>
-          <span data-zh="交互查看 9 大可调物理场地" data-en="Interactive tour across 9 terrain zones">交互查看 9 大可调物理场地</span>
-        </a>
-        <a class="mega-link" href="testbed.html#terrains">
-          <strong data-zh="9 大可调物理地形规格" data-en="9 Terrain Specifications">9 大可调物理地形规格</strong>
-          <span data-zh="平面、斜坡、楼梯、A/V/M、阶梯、跑台与升降台" data-en="Level, slope, stairs, A/V/M, stepped, treadmill & lift">平面、斜坡、楼梯、A/V/M、阶梯、跑台与升降台</span>
-        </a>
+<div class="mega-panel" id="megaPanel" role="region" aria-label="导航展开菜单">
+  <div class="mega-body" data-mega="lrdt">
+    <div class="mega-layout">
+      <div class="mega-intro">
+        <strong>LRDT</strong>
+        <p data-zh="“运动能力”物理 AI 真值数据与性能评测平台。" data-en="The locomotion platform for Physical AI ground truth and performance evaluation.">“运动能力”物理 AI 真值数据与性能评测平台。</p>
+        <a class="text-link" href="index.html#lrdt-pillars"><span data-zh="了解 LRDT" data-en="Explore LRDT">了解 LRDT</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
-      <div>
-        <div class="mega-col-title" data-zh="传感底座" data-en="Sensing">传感底座</div>
-        <a class="mega-link" href="testbed.html#hardware">
-          <strong data-zh="1,000 Hz 测力 &amp; 46 相机动捕" data-en="1,000 Hz Plates &amp; 46-Camera Mocap" data-html="1">1,000 Hz 测力 &amp; 46 相机动捕</strong>
-          <span data-zh="±0.05 mm 定位精度 · ≤ 1 ms 硬件同步" data-en="±0.05 mm accuracy · ≤ 1 ms hardware sync">±0.05 mm 定位精度 · ≤ 1 ms 硬件同步</span>
-        </a>
-      </div>
-      <div class="mega-feature">
+      <div class="mega-cols">
         <div>
-          <h4 data-zh="场景化物理实验底座" data-en="Reconfigurable Testbed">场景化物理实验底座</h4>
-          <p data-zh="支撑高保真真值采集与同条件客观性能评测。" data-en="Powering ground-truth capture and repeatable benchmarking.">支撑高保真真值采集与同条件客观性能评测。</p>
+          <div class="mega-col-title" data-zh="实验底座" data-en="Testbed">实验底座</div>
+          <a class="mega-link" href="index.html#lab" data-zh="3D 实验室导览" data-en="3D lab tour">3D 实验室导览</a>
+          <a class="mega-link" href="testbed.html" data-zh="9 大可调物理地形" data-en="9 reconfigurable terrains">9 大可调物理地形</a>
         </div>
-        <a class="mega-feature-cta" href="testbed.html" data-zh="进入独立实验底座页 →" data-en="Open Testbed Page →">进入独立实验底座页 →</a>
+        <div>
+          <div class="mega-col-title" data-zh="数据管线" data-en="Data pipeline">数据管线</div>
+          <a class="mega-link" href="index.html#live-replay" data-zh="同步数据回放" data-en="Live sync replay">同步数据回放</a>
+          <a class="mega-link" href="pipeline.html" data-zh="管线与质量体系" data-en="Pipeline &amp; QA">管线与质量体系</a>
+        </div>
+        <div>
+          <div class="mega-col-title" data-zh="评测体系" data-en="Evaluation">评测体系</div>
+          <a class="mega-link" href="index.html#evaluation" data-zh="141 项定量指标" data-en="141 metrics">141 项定量指标</a>
+          <a class="mega-link" href="evaluation.html" data-zh="行业规范与分析模板" data-en="Standards &amp; templates">行业规范与分析模板</a>
+        </div>
+        <div>
+          <div class="mega-col-title" data-zh="更多" data-en="More">更多</div>
+          <a class="mega-link" href="index.html#services" data-zh="数据与评测服务" data-en="Services">数据与评测服务</a>
+          <a class="mega-link" href="index.html#about" data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</a>
+          <a class="mega-link" href="#contact" data-zh="联系我们" data-en="Contact">联系我们</a>
+        </div>
       </div>
     </div>
+  </div>
 
-    <div class="mega-body mega-grid-3" data-mega="pipeline">
+  <div class="mega-body" data-mega="nmds">
+    <div class="mega-feature">
       <div>
-        <div class="mega-col-title" data-zh="处理流程" data-en="Processing">处理流程</div>
-        <a class="mega-link" href="index.html#pipeline" data-jump-pipe="e2e">
-          <strong data-zh="六阶段自动化管线" data-en="6-Stage Pipeline">六阶段自动化管线</strong>
-          <span data-zh="采集、对齐、清理、封装、质检到校验发布" data-en="Capture, align, clean, package, QA & release">采集、对齐、清理、封装、质检到校验发布</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="质控与交付" data-en="QA &amp; Layers" data-html="1">质控与交付</div>
-        <a class="mega-link" href="index.html#pipeline" data-jump-pipe="qa">
-          <strong data-zh="六维物理质量体系" data-en="6 Physics QA Pillars">六维物理质量体系</strong>
-          <span data-zh="时空对齐、运动学、六维力、动力学与 SMPL 核验" data-en="Timing, kinematics, 6D contact & SMPL QA">时空对齐、运动学、六维力、动力学与 SMPL 核验</span>
-        </a>
-        <a class="mega-link" href="index.html#pipeline" data-jump-pipe="layers">
-          <strong data-zh="五层标准数据交付" data-en="5 Standardized Layers">五层标准数据交付</strong>
-          <span data-zh="骨架、六维力、SMPL、语义视频与质检报告" data-en="Skeleton, 6D GRF, SMPL, video & QA report">骨架、六维力、SMPL、语义视频与质检报告</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="实时回放" data-en="Live Replay">实时回放</div>
-        <a class="mega-link" href="index.html#live-replay">
-          <strong data-zh="同步数据回放" data-en="Live Sync Replay">同步数据回放</strong>
-          <span data-zh="27 关节骨架、SMPL 点云、50 标点与足底力" data-en="Skeleton, SMPL points, 50 markers & GRF">27 关节骨架、SMPL 点云、50 标点与足底力</span>
-        </a>
-      </div>
-      <div class="mega-feature">
-        <div>
-          <h4 data-zh="高质量真值数据管线" data-en="High-Quality Pipeline">高质量真值数据管线</h4>
-          <p data-zh="L1–L4 全链路核验，直接投入策略训练。" data-en="L1–L4 verified streams ready for policy training.">L1–L4 全链路核验，直接投入策略训练。</p>
+        <div class="mega-feature-top">
+          <span class="mega-feature-code">NMDS</span>
+          <span class="mega-status-pill" data-zh="暂未开放" data-en="Coming soon">暂未开放</span>
         </div>
-        <a class="mega-feature-cta" href="pipeline.html" data-zh="查看管线规范全文 →" data-en="Explore Full Pipeline →">查看管线规范全文 →</a>
+        <h4 data-zh="灵巧操作力交互数采与评测平台" data-en="Dexterous manipulation force-interaction platform">灵巧操作力交互数采与评测平台</h4>
+        <p data-zh="产品专题页正在建设中，敬请期待。" data-en="The product page is under construction.">产品专题页正在建设中，敬请期待。</p>
+      </div>
+      <div class="mega-feature-actions">
+        <a class="text-link" href="nmds.html"><span data-zh="查看 NMDS 预告" data-en="NMDS preview">查看 NMDS 预告</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="text-link" href="#contact"><span data-zh="联系我们" data-en="Contact us">联系我们</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
+  </div>
 
-    <div class="mega-body mega-grid-3" data-mega="evaluation">
+  <div class="mega-body" data-mega="kineforce">
+    <div class="mega-feature">
       <div>
-        <div class="mega-col-title" data-zh="核心评价维度" data-en="Domains">核心评价维度</div>
-        <a class="mega-link" href="index.html#evaluation" data-jump-eval="gait">
-          <strong data-zh="步态 · 续航 · 能耗" data-en="Gait · Endurance · Energy">步态 · 续航 · 能耗</strong>
-          <span data-zh="定位首页工作台查看关键指标与占比" data-en="Interactive benchmark overview">定位首页工作台查看关键指标与占比</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="极限与可靠性" data-en="Reliability">极限与可靠性</div>
-        <a class="mega-link" href="index.html#evaluation" data-jump-eval="disturbance">
-          <strong data-zh="耐久 · 负载 · 抗干扰" data-en="Durability · Payload · Disturbance">耐久 · 负载 · 抗干扰</strong>
-          <span data-zh="定位首页工作台查看动态恢复测试指标" data-en="Perturbation recovery & payload metrics">定位首页工作台查看动态恢复测试指标</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="行业规范与大表" data-en="Standards">行业规范与大表</div>
-        <a class="mega-link" href="evaluation.html">
-          <strong data-zh="141 项 NMIT 指标全表" data-en="141 NMIT Full Spec">141 项 NMIT 指标全表</strong>
-          <span data-zh="GB/T · ISO · ASTM 与 12 套分析模板详情" data-en="National standards & 12 analysis templates">GB/T · ISO · ASTM 与 12 套分析模板详情</span>
-        </a>
-      </div>
-      <div class="mega-feature">
-        <div>
-          <h4 data-zh="系统性定量评价体系" data-en="Evaluation Framework">系统性定量评价体系</h4>
-          <p data-zh="用统一物理指标客观衡量每次算法与整机迭代。" data-en="Quantifying every locomotion and control iteration.">用统一物理指标客观衡量每次算法与整机迭代。</p>
+        <div class="mega-feature-top">
+          <span class="mega-feature-code">BSR-KineForce</span>
+          <span class="mega-status-pill is-live">1,000 Hz</span>
         </div>
-        <a class="mega-feature-cta" href="evaluation.html" data-zh="查看完整指标明细 →" data-en="Full Metric System →">查看完整指标明细 →</a>
+        <h4 data-zh="物理真值多模态运控数据库" data-en="Physics-grounded multimodal locomotion database">物理真值多模态运控数据库</h4>
+        <p data-zh="动捕、六维地面力、SMPL 与脱敏视频，全链路硬件锁帧。" data-en="Frame-locked mocap, 6D ground force, SMPL and privacy-safe video for Physical AI.">动捕、六维地面力、SMPL 与脱敏视频，全链路硬件锁帧。</p>
       </div>
-    </div>
-
-    <div class="mega-body mega-grid-2" data-mega="services">
-      <div>
-        <div class="mega-col-title" data-zh="数据服务" data-en="Data Services">数据服务</div>
-        <a class="mega-link" href="index.html#data-service">
-          <strong data-zh="物理真值数据服务" data-en="Ground-Truth Data">物理真值数据服务</strong>
-          <span data-zh="标准数据库授权与按工况定制多模态采集" data-en="Licensed datasets & custom scenario capture">标准数据库授权与按工况定制多模态采集</span>
-        </a>
-        <a class="mega-link" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener">
-          <strong data-zh="KINEFORCE 数据库 ↗" data-en="KINEFORCE Database ↗">KINEFORCE 数据库 ↗</strong>
-          <span data-zh="kineforce.bsr-robotics.com 运控真值库" data-en="Frame-locked locomotion truth repository">kineforce.bsr-robotics.com 运控真值库</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="评测服务" data-en="Evaluation Services">评测服务</div>
-        <a class="mega-link" href="index.html#eval-service">
-          <strong data-zh="场景化场地第三方评测" data-en="On-Site Robot Evaluation">场景化场地第三方评测</strong>
-          <span data-zh="覆盖 6 大能力维度的客观实测与定量报告" data-en="Objective on-site testing across 6 NMIT domains">覆盖 6 大能力维度的客观实测与定量报告</span>
-        </a>
-      </div>
-      <div class="mega-feature">
-        <div>
-          <h4 data-zh="KINEFORCE 物理真值库" data-en="KINEFORCE Database">KINEFORCE 物理真值库</h4>
-          <p data-zh="50 点动捕、40 块测力阵与 SMPL 严格对齐。" data-en="50-marker mocap, 40 plates & SMPL frame-locked.">50 点动捕、40 块测力阵与 SMPL 严格对齐。</p>
-        </div>
-        <a class="mega-feature-cta" href="services.html" data-zh="查看服务详情页 →" data-en="Open Services Page →">查看服务详情页 →</a>
-      </div>
-    </div>
-
-    <div class="mega-body mega-grid-3" data-mega="cases">
-      <div>
-        <div class="mega-col-title" data-zh="国家级机构" data-en="Institute">国家级机构</div>
-        <a class="mega-link" href="index.html#cases" data-jump-case="caict">
-          <strong data-zh="中国信通院（CAICT）" data-en="CAICT">中国信通院（CAICT）</strong>
-          <span data-zh="NMDS 具身操作数据工位" data-en="NMDS Manipulation Data Station">NMDS 具身操作数据工位</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="第三方检测" data-en="Testing Lab">第三方检测</div>
-        <a class="mega-link" href="index.html#cases" data-jump-case="cvc">
-          <strong data-zh="广州威凯（CVC）" data-en="CVC Testing">广州威凯（CVC）</strong>
-          <span data-zh="LRTS 腿式机器人性能检测系统" data-en="LRTS Legged Robot Testing System">LRTS 腿式机器人性能检测系统</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="传感协同" data-en="Ecosystem">传感协同</div>
-        <a class="mega-link" href="index.html#cases" data-jump-case="nbit">
-          <strong data-zh="神源生（NBIT）" data-en="Shenyuansheng (NBIT)">神源生（NBIT）</strong>
-          <span data-zh="高精度六维力传感与反力验证协同" data-en="High-precision 6D force sensing validation">高精度六维力传感与反力验证协同</span>
-        </a>
-      </div>
-      <div class="mega-feature">
-        <div>
-          <h4 data-zh="行业一线工程实证" data-en="Proven Customer Outcomes">行业一线工程实证</h4>
-          <p data-zh="来自检测认证机构与核心伙伴的实际落地部署。" data-en="Deployed across leading certification and research partners.">来自检测认证机构与核心伙伴的实际落地部署。</p>
-        </div>
-        <a class="mega-feature-cta" href="cases.html" data-zh="查看案例全文 →" data-en="All Case Studies →">查看案例全文 →</a>
-      </div>
-    </div>
-
-    <div class="mega-body mega-grid-2" data-mega="solutions">
-      <div>
-        <div class="mega-col-title" data-zh="系统方案" data-en="Systems">系统方案</div>
-        <a class="mega-link" href="index.html#solutions">
-          <strong data-zh="LRTS &amp; NMDS 产品陈列" data-en="LRTS &amp; NMDS Overview" data-html="1">LRTS &amp; NMDS 产品陈列</strong>
-          <span data-zh="定位首页双系统核心配置与关键指标对比" data-en="Jump to turnkey systems on homepage">定位首页双系统核心配置与关键指标对比</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="规格与交付" data-en="Specs &amp; Delivery" data-html="1">规格与交付</div>
-        <a class="mega-link" href="solutions.html#specs">
-          <strong data-zh="核心硬件规格表" data-en="Hardware Specifications">核心硬件规格表</strong>
-          <span data-zh="LRTS 测力/动捕与 NMDS 六维力/状态全参数" data-en="Full LRTS & NMDS technical tables">LRTS 测力/动捕与 NMDS 六维力/状态全参数</span>
-        </a>
-        <a class="mega-link" href="solutions.html#deployment">
-          <strong data-zh="交付形式" data-en="Delivery Modes">交付形式</strong>
-          <span data-zh="面向数据工厂、整机厂、检测中心与高校院所" data-en="For data factories, OEMs, certification labs & universities">面向数据工厂、整机厂、检测中心与高校院所</span>
-        </a>
-      </div>
-      <div class="mega-feature">
-        <div>
-          <h4 data-zh="LRTS + NMDS 一体化交付" data-en="Turnkey Hardware &amp; Software" data-html="1">LRTS + NMDS 一体化交付</h4>
-          <p data-zh="从场地规划、联合标定到分析软件交钥匙部署。" data-en="From site layout and calibration to software deployment.">从场地规划、联合标定到分析软件交钥匙部署。</p>
-        </div>
-        <a class="mega-feature-cta" href="solutions.html" data-zh="查看完整规格页 →" data-en="Open Solutions Page →">查看完整规格页 →</a>
-      </div>
-    </div>
-
-    <div class="mega-body mega-grid-2" data-mega="about">
-      <div>
-        <div class="mega-col-title" data-zh="公司概况" data-en="Company">公司概况</div>
-        <a class="mega-link" href="index.html#about">
-          <strong data-zh="南京佰赛睿智能科技有限公司" data-en="Nanjing BSR Intelligence">南京佰赛睿智能科技有限公司</strong>
-          <span data-zh="国际仿生科学院院士领衔，深耕运动力学二十余年" data-en="Led by an International Academy of Bionics Academician">国际仿生科学院院士领衔，深耕运动力学二十余年</span>
-        </a>
-        <a class="mega-link" href="about.html">
-          <strong data-zh="团队与技术积淀全文" data-en="Company &amp; Heritage" data-html="1">团队与技术积淀全文</strong>
-          <span data-zh="运动力学、反力检测、全栈软硬件与行业标准" data-en="Biomechanics, force sensing & full-stack delivery">运动力学、反力检测、全栈软硬件与行业标准</span>
-        </a>
-      </div>
-      <div>
-        <div class="mega-col-title" data-zh="联系我们" data-en="Connect">联系我们</div>
-        <a class="mega-link" href="index.html#contact">
-          <strong data-zh="在线需求提交" data-en="Online Inquiry">在线需求提交</strong>
-          <span data-zh="直达 contact@bsr-robotics.com" data-en="Direct to contact@bsr-robotics.com">直达 contact@bsr-robotics.com</span>
-        </a>
-        <a class="mega-link" href="tel:+8617384407292">
-          <strong>+86 17384407292</strong>
-          <span data-zh="南京市建邺区贤坤路江岛智立方 E 座 1 楼" data-en="Bldg E 1F, Jiangdao Zhili Fang, Jianye, Nanjing">南京市建邺区贤坤路江岛智立方 E 座 1 楼</span>
-        </a>
-      </div>
-      <div class="mega-feature">
-        <div>
-          <h4 data-zh="关于佰赛睿" data-en="About BSR Intelligence">关于佰赛睿</h4>
-          <p data-zh="提供可复算的物理世界真值数据与客观评测平台。" data-en="Physically faithful data and evaluation platforms.">提供可复算的物理世界真值数据与客观评测平台。</p>
-        </div>
-        <a class="mega-feature-cta" href="about.html" data-zh="了解我们 →" data-en="About BSR →">了解我们 →</a>
+      <div class="mega-feature-actions">
+        <a class="text-link" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener"><span data-zh="访问 BSR-KineForce" data-en="Open BSR-KineForce">访问 BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+        <a class="text-link" href="services.html#data-service"><span data-zh="数据服务" data-en="Data services">数据服务</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </div>
 </div>
+<div class="nav-scrim" aria-hidden="true"></div>
 
-<div class="mobile-drawer" id="mobileDrawer">
-  <div class="mob-group">
-    <div class="mob-group-title" data-zh="首页板块直达" data-en="SECTIONS">首页板块直达</div>
+<div class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <div class="mob-group expanded">
+    <button type="button" class="mob-group-btn"><span>LRDT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="mob-links">
-      <a href="index.html#lab" data-zh="实验底座" data-en="Testbed">实验底座</a>
-      <a href="index.html#pipeline" data-zh="数据管线" data-en="Data Pipeline">数据管线</a>
-      <a href="index.html#evaluation" data-zh="评价体系" data-en="Evaluation">评价体系</a>
-      <a href="index.html#services" data-zh="服务" data-en="Services">服务</a>
-      <a href="index.html#cases" data-zh="客户案例" data-en="Customers">客户案例</a>
-      <a href="index.html#solutions" data-zh="方案" data-en="Solutions">方案</a>
-      <a href="index.html#about" data-zh="关于我们" data-en="About Us">关于我们</a>
-      <a href="index.html#contact" data-zh="联系我们" data-en="Contact Us">联系我们</a>
+      <a href="index.html#lab" data-zh="3D 实验室导览" data-en="3D lab tour">3D 实验室导览</a>
+      <a href="testbed.html" data-zh="场景化实验底座" data-en="Physical testbed">场景化实验底座</a>
+      <a href="pipeline.html" data-zh="高质量数据管线" data-en="Data pipeline">高质量数据管线</a>
+      <a href="evaluation.html" data-zh="系统性评测体系" data-en="Evaluation system">系统性评测体系</a>
+      <div class="mob-links-sep" aria-hidden="true"></div>
+      <a href="services.html" data-zh="数据与评测服务" data-en="Services">数据与评测服务</a>
+      <a href="about.html" data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</a>
     </div>
   </div>
   <div class="mob-group">
-    <div class="mob-group-title" data-zh="专业规格与全文" data-en="DEEP DIVES">专业规格与全文</div>
+    <button type="button" class="mob-group-btn"><span>NMDS<em class="mob-badge" data-zh="暂无" data-en="Soon">暂无</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="mob-links">
-      <a href="testbed.html#terrains" data-zh="9 大可调地形参数" data-en="9 Terrain Specs">9 大可调地形参数</a>
-      <a href="evaluation.html" data-zh="NMIT 141 项全量指标" data-en="141 NMIT Metrics">NMIT 141 项全量指标</a>
-      <a href="solutions.html#specs" data-zh="LRTS &amp; NMDS 硬件规格表" data-en="LRTS &amp; NMDS Spec Table" data-html="1">LRTS &amp; NMDS 硬件规格表</a>
-      <a href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener" data-zh="KINEFORCE 数据库 ↗" data-en="KINEFORCE Database ↗">KINEFORCE 数据库 ↗</a>
+      <a href="nmds.html" data-zh="NMDS 预告" data-en="NMDS preview">NMDS 预告</a>
     </div>
+  </div>
+  <div class="mob-group">
+    <a class="mob-direct-link" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener">
+      <span>BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+    </a>
+  </div>
+  <div class="mob-drawer-foot">
+    <a class="btn btn-dark" href="#contact" data-zh="联系我们" data-en="Contact us">联系我们</a>
   </div>
 </div>
 
-<main>
-
+  <main>
+    
     <section class="page-hero">
       <div class="wrap">
-        <h1 data-zh="高质量数据管线" data-en="High-Quality Data Pipeline">高质量数据管线</h1>
+        <h1 data-zh="高质量数据管线" data-en="High-quality data pipeline">高质量数据管线</h1>
         <p class="lead" data-zh="端到端自动化处理、六维物理质量体系、五层数据交付与实时同步回放。" data-en="6-stage processing, 6 physics QA pillars, 5 standardized layers, and live sync replay.">端到端自动化处理、六维物理质量体系、五层数据交付与实时同步回放。</p>
       </div>
     </section>
     
-    <section class="section section-subtle" id="pipeline">
+    
+    <nav class="sub-nav-bar" aria-label="页内导航">
+      <div class="wrap sub-nav-inner">
+        <a href="#e2e" class="active" data-zh="端到端链路" data-en="6-stage flow">端到端链路</a>
+<a href="#qa" data-zh="六维物理质检" data-en="Physics QA">六维物理质检</a>
+<a href="#layers" data-zh="五层数据交付" data-en="Data layers">五层数据交付</a>
+<a href="#live-replay" data-zh="实时回放" data-en="Live replay">实时回放</a>
+      </div>
+    </nav>
+    
+    <section class="section section-subtle" id="e2e">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2 data-zh="高质量数据管线" data-en="High-Quality Data Pipeline">高质量数据管线</h2>
-            <p data-zh="端到端自动化处理、六维物理质检与五层标准资产输出。" data-en="Automated 6-stage processing, physics QA, and 5-layer standardized delivery.">端到端自动化处理、六维物理质检与五层标准资产输出。</p>
-          </div>
-          <a class="text-link" href="pipeline.html" data-zh="查看详情 →" data-en="Pipeline Details →">查看详情 →</a>
-        </div>
-
-        <div class="pipe-strip" id="e2e">
-          <h3 data-zh="端到端处理链路" data-en="End-to-End Pipeline">端到端处理链路</h3>
-          <div class="pipe-flow">
-            <div class="pipe-node"><span>01</span><strong data-zh="同步采集" data-en="Capture">同步采集</strong></div>
+        <h2 data-zh="端到端处理链路" data-en="End-to-end processing pipeline">端到端处理链路</h2>
+        <div class="pipe-flow">
+          <div class="pipe-node"><span>01</span><strong data-zh="同步采集" data-en="Capture">同步采集</strong></div>
 <div class="pipe-node"><span>02</span><strong data-zh="坐标对齐" data-en="Align">坐标对齐</strong></div>
 <div class="pipe-node"><span>03</span><strong data-zh="异常清理" data-en="Clean">异常清理</strong></div>
 <div class="pipe-node"><span>04</span><strong data-zh="多格式封装" data-en="Package">多格式封装</strong></div>
 <div class="pipe-node"><span>05</span><strong data-zh="物理质检" data-en="Physics QA">物理质检</strong></div>
 <div class="pipe-node"><span>06</span><strong data-zh="校验发布" data-en="Release">校验发布</strong></div>
-          </div>
         </div>
 
         <div class="editorial-split-2">
           <article id="qa">
-            <h3 data-zh="六维物理质量体系" data-en="Six-Dimension Physics QA">六维物理质量体系</h3>
+            <h3 data-zh="六维物理质量体系" data-en="Six-dimension physics QA">六维物理质量体系</h3>
             <ul class="bullet-list">
               <li data-zh="毫秒级跨模态硬件时空对齐" data-en="Sub-ms cross-modal hardware sync">毫秒级跨模态硬件时空对齐</li>
               <li data-zh="标记点保真与四元数平滑核验" data-en="Kinematic fidelity & dropout checks">标记点保真与四元数平滑核验</li>
               <li data-zh="左右足接触相位与跨板六维力验证" data-en="6D contact phase & straddle validation">左右足接触相位与跨板六维力验证</li>
               <li data-zh="足底滑移与全身动力学闭合校验" data-en="Foot slip & inverse dynamics closure">足底滑移与全身动力学闭合校验</li>
-              <li data-zh="50 点实测至 SMPL 拟合精度核验" data-en="50-marker to SMPL MPMPE fit QA">50 点实测至 SMPL 拟合精度核验</li>
+              <li data-zh="50 点实测至 SMPL 拟合精度核验" data-en="50-marker to SMPL fit QA">50 点实测至 SMPL 拟合精度核验</li>
               <li data-zh="Parquet / NPZ / LeRobot V3 一致性检验" data-en="Parquet / NPZ / LeRobot V3 schema check">Parquet / NPZ / LeRobot V3 一致性检验</li>
             </ul>
           </article>
 
           <article id="layers">
-            <h3 data-zh="五层标准数据交付" data-en="Five Standardized Data Layers">五层标准数据交付</h3>
+            <h3 data-zh="五层标准数据交付" data-en="Five standardized data layers">五层标准数据交付</h3>
             <ul class="bullet-list">
-              <li data-zh="运动学骨架：全身位姿、速度与关节状态" data-en="Kinematic Skeleton: whole-body pose & joint states">运动学骨架：全身位姿、速度与关节状态</li>
-              <li data-zh="地面六维力：40 块测力板 1,000 Hz 力与 CoP" data-en="6D Ground Force: 1,000 Hz wrenches & CoP">地面六维力：40 块测力板 1,000 Hz 力与 CoP</li>
+              <li data-zh="运动学骨架：全身位姿、速度与关节状态" data-en="Kinematic skeleton: whole-body pose & joint states">运动学骨架：全身位姿、速度与关节状态</li>
+              <li data-zh="地面六维力：40 块测力板 1,000 Hz 力与 CoP" data-en="6D ground force: 1,000 Hz wrenches & CoP">地面六维力：40 块测力板 1,000 Hz 力与 CoP</li>
               <li data-zh="SMPL / AMASS：参数化体型与网格表达" data-en="SMPL / AMASS: parametric body mesh alignment">SMPL / AMASS：参数化体型与网格表达</li>
-              <li data-zh="任务语义与视频：动作分段与头部脱敏视频" data-en="Semantics & Video: action labels & head-blurred RGB">任务语义与视频：动作分段与头部脱敏视频</li>
-              <li data-zh="质量报告：L1–L4 质控等级与误差统计" data-en="Quality Report: L1–L4 QA grades & error logs">质量报告：L1–L4 质控等级与误差统计</li>
+              <li data-zh="任务语义与视频：动作分段与头部脱敏视频" data-en="Semantics & video: action labels & head-blurred RGB">任务语义与视频：动作分段与头部脱敏视频</li>
+              <li data-zh="质量报告：L1–L4 质控等级与误差统计" data-en="Quality report: L1–L4 QA grades & error logs">质量报告：L1–L4 质控等级与误差统计</li>
             </ul>
           </article>
         </div>
 
-        
+        <div class="module-gap">
+          
     <div class="replay-wrap" id="live-replay">
       <div class="replay-bar">
         <div class="replay-bar-title">
-          <span class="eyebrow-dot"></span>
-          <span data-zh="同步数据回放" data-en="Live Sync Replay">同步数据回放</span>
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-zh="同步数据回放" data-en="Live sync replay">同步数据回放</span>
         </div>
-        <a class="text-link" style="font-size:13.5px" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener" data-zh="前往 KINEFORCE ↗" data-en="Open KINEFORCE ↗">前往 KINEFORCE ↗</a>
+        <a class="text-link" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener">
+          <span>BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+        </a>
       </div>
-      <iframe id="motion" class="replay-iframe" src="replay.html" title="KINEFORCE 动捕骨架、SMPL 网格点与六维力同步回放"></iframe>
+      <iframe id="motion" class="replay-iframe" data-src="replay.html?v=ad7b7a60" title="KINEFORCE 动捕骨架、SMPL 网格点与六维力同步回放"></iframe>
     </div>
     
+        </div>
       </div>
     </section>
     
     
 <section class="contact-section" id="contact">
   <div class="wrap contact-grid">
-    <div>
-      <h2 data-zh="开启合作交流" data-en="Work With Us">开启合作交流</h2>
-      <p class="lead" style="margin-top:14px" data-zh="填写研发或检测需求，留言直达工程团队邮箱。" data-en="Share your project goals directly with BSR engineering.">填写研发或检测需求，留言直达工程团队邮箱。</p>
+    <div class="reveal">
+      <h2 data-zh="开启合作交流" data-en="Work with us">开启合作交流</h2>
+      <p class="lead mt-16" data-zh="填写研发或检测需求，留言直达工程团队邮箱。" data-en="Share your project goals directly with BSR engineering.">填写研发或检测需求，留言直达工程团队邮箱。</p>
 
       <div class="contact-info-list">
         <div class="contact-line">
           <div>
-            <span data-zh="联系电话" data-en="Phone">联系电话</span><br>
-            <strong>+86 17384407292</strong>
+            <span class="contact-line-label" data-zh="联系电话" data-en="Phone">联系电话</span>
+            <strong class="contact-line-val">+86 17384407292</strong>
           </div>
-          <button type="button" class="contact-copy-btn" data-copy="+86 17384407292" data-zh="复制" data-en="Copy">复制</button>
+          <button type="button" class="contact-copy-btn" data-copy="+86 17384407292" aria-label="复制电话" title="复制电话"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
         <div class="contact-line">
           <div>
-            <span data-zh="合作邮箱" data-en="Email">合作邮箱</span><br>
-            <strong>contact@bsr-robotics.com</strong>
+            <span class="contact-line-label" data-zh="合作邮箱" data-en="Email">合作邮箱</span>
+            <strong class="contact-line-val">contact@bsr-robotics.com</strong>
           </div>
-          <button type="button" class="contact-copy-btn" data-copy="contact@bsr-robotics.com" data-zh="复制" data-en="Copy">复制</button>
+          <button type="button" class="contact-copy-btn" data-copy="contact@bsr-robotics.com" aria-label="复制邮箱" title="复制邮箱"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        </div>
+        <div class="contact-line">
+          <div>
+            <span class="contact-line-label" data-zh="实验室地址" data-en="Lab address">实验室地址</span>
+            <strong class="contact-line-val is-addr" data-zh="南京市建邺区贤坤路江岛智立方 E 座 1 楼" data-en="Bldg E 1F, Jiangdao Zhili Fang, Jianye, Nanjing">南京市建邺区贤坤路江岛智立方 E 座 1 楼</strong>
+          </div>
         </div>
       </div>
 
-      <p class="contact-addr" data-zh="南京市建邺区贤坤路江岛智立方 E 座 1 楼" data-en="Bldg E 1F, Jiangdao Zhili Fang, Jianye, Nanjing">南京市建邺区贤坤路江岛智立方 E 座 1 楼</p>
+      <ul class="contact-promises">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-zh="1 个工作日内响应" data-en="Reply within 1 business day">1 个工作日内响应</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-zh="支持预约现场参观" data-en="On-site lab visits available">支持预约现场参观</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-zh="可签署保密协议（NDA）" data-en="NDA available prior to data review">可签署保密协议（NDA）</span></li>
+      </ul>
     </div>
 
-    <form class="inline-form" id="inquiryForm">
-      <div class="field">
-        <label for="fName"><span data-zh="姓名 / 职位" data-en="Name / Role">姓名 / 职位</span> <em>*</em></label>
-        <input id="fName" name="name" type="text" required placeholder="例如：张工 — 运控算法负责人" data-ph-zh="例如：张工 — 运控算法负责人" data-ph-en="Alex Zhang — Locomotion Lead">
+    <div class="form-wrap reveal reveal-d1">
+      <form class="inline-form" id="inquiryForm" novalidate>
+        <div class="field">
+          <label for="fName"><span data-zh="姓名 / 职位" data-en="Name / Role">姓名 / 职位</span> <em>*</em></label>
+          <input id="fName" name="name" type="text" required placeholder="例如：张工 — 运控算法负责人" data-ph-zh="例如：张工 — 运控算法负责人" data-ph-en="Alex Zhang — Locomotion Lead">
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="fEmail"><span data-zh="工作邮箱" data-en="Work email">工作邮箱</span> <em>*</em></label>
+          <input id="fEmail" name="email" type="email" required placeholder="name@company.com" data-ph-zh="name@company.com" data-ph-en="name@company.com">
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="fOrg"><span data-zh="机构 / 企业名称" data-en="Organization">机构 / 企业名称</span> <em>*</em></label>
+          <input id="fOrg" name="org" type="text" required placeholder="单位全称" data-ph-zh="单位全称" data-ph-en="Company or institute name">
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="fPhone"><span data-zh="电话 / 微信（选填）" data-en="Phone / WeChat (optional)">电话 / 微信（选填）</span></label>
+          <input id="fPhone" name="phone" type="text" placeholder="便于快速沟通" data-ph-zh="便于快速沟通" data-ph-en="Optional follow-up contact">
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field field-full">
+          <label for="fScope"><span data-zh="需求方向" data-en="Topic">需求方向</span></label>
+          <select id="fScope" name="scope">
+            <option value="数据服务 / KINEFORCE 授权定制" data-zh="数据服务 / KINEFORCE 授权与定制采集" data-en="Data Service / KINEFORCE Licensing & Custom Capture">数据服务 / KINEFORCE 授权与定制采集</option>
+            <option value="第三方场景化场地评测" data-zh="评测服务 / 场景化实验场地第三方评测" data-en="Evaluation Service / On-Site Third-Party Testing">评测服务 / 场景化实验场地第三方评测</option>
+            <option value="LRTS 腿式机器人性能检测系统" data-zh="系统方案 / 腿式机器人性能检测系统（LRTS）" data-en="Turnkey System / Legged Robot Testing (LRTS)">系统方案 / 腿式机器人性能检测系统（LRTS）</option>
+            <option value="NMDS 具身操作数据工位" data-zh="系统方案 / 灵巧操作力交互系统（NMDS）" data-en="Turnkey System / Manipulation Data Station (NMDS)">系统方案 / 灵巧操作力交互系统（NMDS）</option>
+            <option value="其他合作交流" data-zh="其他技术合作与学术交流" data-en="Other Technical & Research Collaboration">其他技术合作与学术交流</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="fNotes"><span data-zh="需求简述（选填）" data-en="Project details (optional)">需求简述（选填）</span></label>
+          <textarea id="fNotes" name="notes" placeholder="可简述机型构型、关注工况（斜坡/楼梯/跑台/操作）或预期时间节点…" data-ph-zh="可简述机型构型、关注工况（斜坡/楼梯/跑台/操作）或预期时间节点…" data-ph-en="Briefly describe robot platform, target test zones, or timeline..."></textarea>
+        </div>
+        <div class="form-err-banner" id="formErrBanner" role="alert"></div>
+        <div class="form-foot">
+          <span class="form-note" data-zh="提交后将发送至 contact@bsr-robotics.com" data-en="Delivered directly to contact@bsr-robotics.com">提交后将发送至 contact@bsr-robotics.com</span>
+          <button type="submit" class="btn btn-dark btn-submit" id="submitInquiryBtn" data-zh="发送留言" data-en="Send message">发送留言</button>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+        <div class="form-success-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></div>
+        <h3 data-zh="已收到您的留言" data-en="Message received">已收到您的留言</h3>
+        <p data-zh="我们将在 1 个工作日内通过邮件或电话与您联系。" data-en="Our engineering team will reply within 1 business day.">我们将在 1 个工作日内通过邮件或电话与您联系。</p>
       </div>
-      <div class="field">
-        <label for="fEmail"><span data-zh="工作邮箱" data-en="Work Email">工作邮箱</span> <em>*</em></label>
-        <input id="fEmail" name="email" type="email" required placeholder="name@company.com" data-ph-zh="name@company.com" data-ph-en="name@company.com">
-      </div>
-      <div class="field">
-        <label for="fOrg"><span data-zh="机构 / 企业名称" data-en="Organization">机构 / 企业名称</span> <em>*</em></label>
-        <input id="fOrg" name="org" type="text" required placeholder="单位全称" data-ph-zh="单位全称" data-ph-en="Company or institute name">
-      </div>
-      <div class="field">
-        <label for="fPhone"><span data-zh="电话 / 微信（选填）" data-en="Phone / WeChat (Optional)">电话 / 微信（选填）</span></label>
-        <input id="fPhone" name="phone" type="text" placeholder="便于快速沟通" data-ph-zh="便于快速沟通" data-ph-en="Optional follow-up contact">
-      </div>
-      <div class="field field-full">
-        <label for="fScope"><span data-zh="合作方向" data-en="Interest">合作方向</span> <em>*</em></label>
-        <select id="fScope" name="scope" required>
-          <option value="KINEFORCE 数据服务与定制采集" data-zh="KINEFORCE 数据服务与定制采集" data-en="KINEFORCE Data Service & Custom Capture">KINEFORCE 数据服务与定制采集</option>
-          <option value="第三方场景化评测服务" data-zh="场景化场地第三方评测服务" data-en="On-Site Third-Party Evaluation Service">场景化场地第三方评测服务</option>
-          <option value="LRTS 腿式机器人性能检测系统" data-zh="LRTS 腿式机器人性能检测系统" data-en="LRTS Legged Robot Testing System">LRTS 腿式机器人性能检测系统</option>
-          <option value="NMDS 具身操作数据工位" data-zh="NMDS 具身操作数据工位" data-en="NMDS Manipulation Data Station">NMDS 具身操作数据工位</option>
-        </select>
-      </div>
-      <div class="field field-full">
-        <label for="fNotes"><span data-zh="需求简述（选填）" data-en="Notes (Optional)">需求简述（选填）</span></label>
-        <textarea id="fNotes" name="notes" placeholder="待测机型、目标工况或交付需求..." data-ph-zh="待测机型、目标工况或交付需求..." data-ph-en="Robot platform, test scenarios, or delivery scope..."></textarea>
-      </div>
-      <div class="form-foot">
-        <span class="form-note" data-zh="直发至 contact@bsr-robotics.com" data-en="Sent directly to contact@bsr-robotics.com">直发至 contact@bsr-robotics.com</span>
-        <button type="submit" class="btn btn-dark" id="submitInquiryBtn" data-zh="立即发送" data-en="Send Inquiry">立即发送</button>
-      </div>
-    </form>
+    </div>
   </div>
 </section>
 
     
-</main>
-
+  </main>
+  
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="assets/logo.svg" alt="BSR 佰赛睿">
-        <div class="footer-co" data-zh="南京佰赛睿智能科技有限公司" data-en="Nanjing BSR Intelligence Technology Co., Ltd.">南京佰赛睿智能科技有限公司</div>
-        <p class="footer-mission" data-zh="专注于物理世界真值数据供给与机器人性能评测。" data-en="Physics-grounded multimodal data and objective robot benchmarking.">专注于物理世界真值数据供给与机器人性能评测。</p>
+        <p class="footer-mission" data-zh="围绕 LRDT 运动能力平台与 BSR-KineForce 真值库，构建物理 AI 真值数据与机器人客观性能评测体系。" data-en="Building physics-grounded data and objective benchmarking platforms for Physical AI.">围绕 LRDT 运动能力平台与 BSR-KineForce 真值库，构建物理 AI 真值数据与机器人客观性能评测体系。</p>
       </div>
 
       <div>
-        <div class="footer-col-title" data-zh="平台与体系" data-en="Platform">平台与体系</div>
+        <div class="footer-col-title" data-zh="LRDT 平台" data-en="LRDT Platform">LRDT 平台</div>
         <ul class="footer-links">
-          <li><a href="index.html#lab" data-zh="实验底座" data-en="Testbed">实验底座</a></li>
-          <li><a href="index.html#pipeline" data-zh="高质量数据管线" data-en="Data Pipeline">高质量数据管线</a></li>
-          <li><a href="index.html#evaluation" data-zh="系统性评价体系" data-en="Evaluation">系统性评价体系</a></li>
+          <li><a href="testbed.html" data-zh="一个场景化实验底座" data-en="Physical Testbed">一个场景化实验底座</a></li>
+          <li><a href="pipeline.html" data-zh="一条高质量数据管线" data-en="Data Pipeline">一条高质量数据管线</a></li>
+          <li><a href="index.html#live-replay" data-zh="同步数据回放" data-en="Live Sync Replay">同步数据回放</a></li>
+          <li><a href="evaluation.html" data-zh="一套系统性评测体系" data-en="Evaluation System">一套系统性评测体系</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="footer-col-title" data-zh="服务与方案" data-en="Services &amp; Solutions" data-html="1">服务与方案</div>
+        <div class="footer-col-title" data-zh="产品与生态" data-en="Products &amp; Ecosystem" data-html="1">产品与生态</div>
         <ul class="footer-links">
-          <li><a href="index.html#data-service" data-zh="数据服务" data-en="Data Services">数据服务</a></li>
-          <li><a href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener" data-zh="KINEFORCE ↗" data-en="KINEFORCE ↗">KINEFORCE ↗</a></li>
-          <li><a href="index.html#eval-service" data-zh="评测服务" data-en="Evaluation Services">评测服务</a></li>
-          <li><a href="index.html#solutions" data-zh="LRTS &amp; NMDS 方案" data-en="LRTS &amp; NMDS Solutions" data-html="1">LRTS &amp; NMDS 方案</a></li>
+          <li><a href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener">BSR-KineForce</a></li>
+          <li><a href="nmds.html" data-zh="NMDS（即将上线）" data-en="NMDS (Coming soon)">NMDS（即将上线）</a></li>
+          <li><a href="services.html" data-zh="数据与评测服务" data-en="Data &amp; Eval Services" data-html="1">数据与评测服务</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="footer-col-title" data-zh="联系我们" data-en="Contact">联系我们</div>
+        <div class="footer-col-title" data-zh="公司" data-en="Company">公司</div>
         <ul class="footer-links">
-          <li><a href="index.html#cases" data-zh="客户案例" data-en="Customer Stories">客户案例</a></li>
-          <li><a href="index.html#about" data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</a></li>
-          <li><a href="mailto:contact@bsr-robotics.com">contact@bsr-robotics.com</a></li>
-          <li><a href="tel:+8617384407292">+86 17384407292</a></li>
-          <li><span data-zh="南京市建邺区贤坤路江岛智立方 E 座 1 楼" data-en="Bldg E 1F, Jiangdao Zhili Fang, Jianye, Nanjing">南京市建邺区贤坤路江岛智立方 E 座 1 楼</span></li>
+          <li><a href="about.html#company" data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</a></li>
+          <li><a href="about.html#heritage" data-zh="核心积淀" data-en="Heritage">核心积淀</a></li>
+          <li><a href="#contact" data-zh="开启合作交流" data-en="Contact">开启合作交流</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title" data-zh="资源" data-en="Resources">资源</div>
+        <ul class="footer-links">
+          <li><a href="evaluation.html#standards" data-zh="对标行业标准" data-en="Industry Standards">对标行业标准</a></li>
+          <li><a href="#contact" data-zh="隐私与保密说明" data-en="Privacy &amp; NDA" data-html="1">隐私与保密说明</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span data-zh="© 2026 南京佰赛睿智能科技有限公司 · 保留所有权利" data-en="© 2026 Nanjing BSR Intelligence Technology Co., Ltd. All rights reserved.">© 2026 南京佰赛睿智能科技有限公司 · 保留所有权利</span>
+      <span data-zh="© 2026 南京佰赛睿智能科技有限公司" data-en="© 2026 Nanjing BSR Intelligence Technology Co., Ltd.">© 2026 南京佰赛睿智能科技有限公司</span>
+      <span data-zh="隐私政策 · LRDT 物理 AI 真值数据与性能评测" data-en="Privacy · LRDT Physical AI Ground Truth &amp; Evaluation" data-html="1">隐私政策 · LRDT 物理 AI 真值数据与性能评测</span>
     </div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/site.js?v=8f5e32e5" defer></script>
-
+  <script src="assets/site.js?v=7e418c75"></script>
 </body>
 </html>

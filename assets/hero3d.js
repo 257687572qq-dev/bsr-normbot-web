@@ -7497,8 +7497,9 @@ function kc(i) {
   return [...e[2], e[3], e[4], t, t * 0.98, Hn ? 0.5 : 0.665, Hn ? 0.30 : 0.455];
 }
 
+let labVisible = !0;
 function pn() {
-  !Ao && fn && (Ao = requestAnimationFrame(L0));
+  !Ao && fn && labVisible && (Ao = requestAnimationFrame(L0));
 }
 
 function Vc() {
@@ -7745,7 +7746,7 @@ function P0() {
     dispatchEvent(new Event("takeover"));
   };
   sn.onwheel = s => {
-    if (!document.fullscreenElement && !s.ctrlKey && !s.metaKey) return;
+    if (!document.fullscreenElement) return;
     s.preventDefault();
     i();
     js(Math.exp(rn(s.deltaY, -110, 110) * 0.0022));
@@ -8075,10 +8076,15 @@ async function Iu() {
       e = i.getExtension("WEBGL_debug_renderer_info");
   Sn = !!e && /swiftshader|llvmpipe|software|basic render/i.test(i.getParameter(e.UNMASKED_RENDERER_WEBGL));
 
-  let gzResp = await fetch("assets/lab_model.glb"),
-      gzBuf = await gzResp.arrayBuffer(),
-      s = await new Response(new Blob([gzBuf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),
-      r = await new fo().parseAsync(s, ""),
+  let gzResp = await fetch("assets/lab_model.glb");
+  if (!gzResp.ok) throw new Error("GLB HTTP " + gzResp.status);
+  let gzBuf = await gzResp.arrayBuffer();
+  let u8 = new Uint8Array(gzBuf);
+  let isGzip = u8.length >= 2 && u8[0] === 0x1f && u8[1] === 0x8b;
+  let s = isGzip
+    ? await new Response(new Blob([gzBuf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()
+    : gzBuf;
+  let r = await new fo().parseAsync(s, ""),
       o = [],
       a = new Map;
 
@@ -8109,7 +8115,7 @@ async function Iu() {
         E.color.setRGB(0.027, 0.093, 0.235);
       }
       if (E.name === "Satin force tile") {
-        E.color.setRGB(0.124, 0.129, 0.137);
+        E.color.setRGB(0.227, 0.247, 0.282);
         E.metalness = 0.37;
         E.roughness = 0.47;
         E.onBeforeCompile = H => {
@@ -8154,9 +8160,13 @@ async function Iu() {
     ai.add(C);
   }
 
-  // Add CNC-engraved recessed PBR logo onto LiftTop
-  let engravedLogo = await buildEngravedLiftLogo(yt);
-  ai.add(engravedLogo);
+  // Add CNC-engraved recessed PBR logo onto LiftTop (non-fatal if SVG decode fails)
+  try {
+    let engravedLogo = await buildEngravedLiftLogo(yt);
+    ai.add(engravedLogo);
+  } catch (logoErr) {
+    console.warn("Engraved lift logo skipped:", logoErr);
+  }
 
   // Camera tracking indicator points
   let d = new Ct;
@@ -8254,7 +8264,31 @@ var xs = 1,
     Gc = null,
     bn = document.body,
     Ro = ge("#lab"),
+    labLang = localStorage.getItem("bsr_lang") === "en" ? "en" : "zh",
     I0 = ["平面场地", "斜坡", "楼梯", "A 型场地", "V 型场地", "M 型场地", "阶梯场地", "测力跑台", "升降台"],
+    I0_EN = ["Level", "Slope", "Stairs", "A-Frame", "V-Channel", "M-Wave", "Stepped", "Treadmill", "Lift"],
+    QS_EN = [
+      ["Level Ground", "Basic Locomotion", "40-plate cross force array synchronized with whole-body mocap to quantify straight gait, turning, and symmetry.", [["Force Array", "40 plates · 400 × 400 mm"], ["Sampling", "1,000 Hz 6D GRF"]]],
+      ["Adjustable Slope", "Terrain Adaptation", "3,000 × 2,000 mm incline deck with 0°–30° continuous tilt and a centered 2×6 6D force plate array.", [["Tilt Range", "0°–30° (≤0.2°)"], ["Force Array", "12 plates · 500 × 500 mm"], ["Static Load", "500 kg"]]],
+      ["Adjustable Stairs", "Terrain Adaptation", "9 active steps + top landing with 80–200 mm continuous riser adjustment and 18 integrated 6D force plates.", [["Riser Height", "80–200 mm (≤1 mm)"], ["Force Array", "18 plates · 400 × 400 mm"], ["Static Load", "500 kg"]]],
+      ["A-Frame Terrain", "Terrain Adaptation", "2×6 modular force array elevates symmetrically into a transverse ridge, auto-switching between A and V profiles.", [["Cross Tilt", "-15° to +15° (≤0.2°)"], ["Plate Size", "500 × 500 mm"], ["Static Load", "500 kg"]]],
+      ["V-Channel Terrain", "Terrain Adaptation", "Side-elevated transverse valley with one-click A/V switching to measure lateral GRF and dual-leg coordination.", [["Cross Tilt", "-15° to +15° (A/V)"], ["Plate Size", "500 × 500 mm"], ["Static Load", "500 kg"]]],
+      ["M-Wave Terrain", "Terrain Adaptation", "6 longitudinal segments tilt alternately into a 3-peak wave deck to evaluate pitch control and footholds.", [["Pitch Tilt", "-15° to +15° (≤0.2°)"], ["Segments", "6-stage 2×6 array"], ["Static Load", "500 kg"]]],
+      ["Stepped Terrain", "Terrain Adaptation", "One-click switch from M-wave to staggered horizontal steps with ≥88 mm independent lift stroke per segment.", [["Lift Stroke", "≥ 88 mm (≤1 mm)"], ["Plate Size", "500 × 500 mm"], ["Static Load", "500 kg"]]],
+      ["Force Treadmill", "Endurance & Energy", "Continuous high-frequency walking and running force capture for Cost of Transport (CoT), endurance, and drift.", [["Capture", "Continuous 6D GRF"], ["Metrics", "CoT · Range · Drift"]]],
+      ["Lift Platform", "Recovery & Safety", "Dual-servo scissor lift with precise elevation control for step-up climbing, CoM shift, and drop recovery.", [["Actuation", "Dual servo cylinders"], ["Safety", "Limit stops · Pneumatic lock"]]]
+    ],
+    QS_ZH_SPECS = [
+      [["测力阵列", "40 块 · 400 × 400 mm"], ["采样频率", "1,000 Hz 六维力"]],
+      [["坡角范围", "0°–30°（≤0.2°）"], ["测力阵列", "12 块 · 500 × 500 mm"], ["静载能力", "500 kg"]],
+      [["踏步高度", "80–200 mm（≤1 mm）"], ["测力阵列", "18 块 · 400 × 400 mm"], ["静载能力", "500 kg"]],
+      [["横向倾角", "-15°–+15°（≤0.2°）"], ["测力板尺寸", "500 × 500 mm"], ["静载能力", "500 kg"]],
+      [["横向倾角", "-15°–+15°（A/V 切换）"], ["测力板尺寸", "500 × 500 mm"], ["静载能力", "500 kg"]],
+      [["纵向倾角", "-15°–+15°（≤0.2°）"], ["分段结构", "6 段 2×6 阵列"], ["静载能力", "500 kg"]],
+      [["升降行程", "≥ 88 mm（≤1 mm）"], ["测力板尺寸", "500 × 500 mm"], ["静载能力", "500 kg"]],
+      [["采集模式", "连续走跑六维测力"], ["核心评估", "CoT · 续航 · 漂移"]],
+      [["驱动方式", "双伺服电动缸"], ["安全机制", "上下限位 · 气动机械锁"]]
+    ],
     N0 = [
       "M2 11H38M2 15H38",
       "M2 16L36 4V16H2",
@@ -8274,11 +8308,11 @@ function qc(i, e) {
   if (dockBtns[i]) dockBtns[i].classList.toggle("linked", e);
 }
 
-// Build 3D hotspot pins & Spatial Dock buttons
+// Build 3D hotspot pins & Spatial Dock buttons (clean single-line tooltip, bilingual)
 Qs.forEach(([title, , , , , , domain], e) => {
   ge("#anchors").insertAdjacentHTML(
     "beforeend",
-    `<button class="anchor" data-to="${e + 2}" aria-label="${title}"><i>${Du("plus")}</i><span><em>0${e + 1}</em>${title}</span></button>`
+    `<button class="anchor" data-to="${e + 2}" data-zone="${e}" aria-label="${title}"><i>${Du("plus")}</i><span>${title}</span></button>`
   );
   ge("#strip").insertAdjacentHTML(
     "beforeend",
@@ -8306,6 +8340,97 @@ function moveDockPill() {
   }
 }
 
+function renderDetailContent(i) {
+  let idx = i - 2;
+  let n = Qs[idx];
+  let en = QS_EN[idx];
+  let isEn = labLang === "en";
+  let dIdx = ge("#detailIndex"); if (dIdx) dIdx.textContent = "0" + (i - 1) + " / 09";
+  ge("#detailTitle").textContent = isEn ? en[0] : n[0];
+  let img = ge("#detailImg");
+  if (img) {
+    img.src = ZONE_IMGS[idx] || "assets/zones/level.webp";
+    img.alt = (isEn ? en[0] : n[0]) + (isEn ? " lab photo" : "实景图");
+  }
+  ge("#detailDesc").textContent = isEn ? en[2] : n[7];
+  let techEl = ge("#tech");
+  if (techEl) {
+    let rows = isEn ? en[3] : QS_ZH_SPECS[idx];
+    techEl.innerHTML = rows.map(([k, v]) => `<div class="detail-spec-row"><span>${k}</span><strong>${v}</strong></div>`).join("");
+  }
+  let cta = ge("#detailCta");
+  let ctaText = ge("#detailCtaText");
+  if (i === 2) {
+    cta.setAttribute("href", "#live-replay");
+    cta.dataset.evalIdx = "";
+    ctaText.textContent = isEn ? "Explore live replay" : "查看动捕与测力回放";
+  } else {
+    cta.setAttribute("href", "#evaluation");
+    cta.dataset.evalIdx = String(n[9]);
+    ctaText.textContent = isEn ? `View ${en[1]} metrics` : "查看「" + n[6] + "」评价指标";
+  }
+}
+
+window.__bsrSetLabLang = function(lang) {
+  labLang = lang === "en" ? "en" : "zh";
+  let isEn = labLang === "en";
+  bt('#strip button[data-zone]').forEach(btn => {
+    let idx = +btn.dataset.zone;
+    let sp = btn.querySelector("span");
+    if (sp) sp.textContent = isEn ? I0_EN[idx] : I0[idx];
+    btn.title = isEn ? `${QS_EN[idx][0]} · ${QS_EN[idx][1]}` : `${Qs[idx][0]} · ${Qs[idx][6]}`;
+  });
+  bt('#anchors button.anchor').forEach(btn => {
+    let idx = +btn.dataset.zone;
+    let label = isEn ? QS_EN[idx][0] : Qs[idx][0];
+    btn.setAttribute("aria-label", label);
+    let sp = btn.querySelector("span");
+    if (sp) sp.textContent = label;
+  });
+  if (xs > 1) renderDetailContent(xs);
+  requestAnimationFrame(moveDockPill);
+};
+
+// Pause 3D WebGL loop when #lab scrolls offscreen
+if (Ro && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    labVisible = entry.isIntersecting;
+    if (labVisible) pn();
+  }, { threshold: 0.02 }).observe(Ro);
+}
+
+// Auto-hide guide hint after 4s on first visit (persisted in localStorage)
+(function initGuideHint() {
+  let g = ge("#guide");
+  if (!g) return;
+  if (localStorage.getItem("bsr_hero_guide_seen") === "1") {
+    g.classList.add("is-hidden");
+    return;
+  }
+  setTimeout(() => {
+    g.classList.add("is-hidden");
+    localStorage.setItem("bsr_hero_guide_seen", "1");
+  }, 4000);
+})();
+
+// Mobile swipe-down on #details to dismiss back to overview
+(function initMobileDetailSwipe() {
+  let el = ge("#details");
+  if (!el) return;
+  let startY = 0;
+  el.addEventListener("touchstart", e => {
+    if (el.scrollTop <= 2 && e.touches.length === 1) startY = e.touches[0].clientY;
+    else startY = 0;
+  }, { passive: true });
+  el.addEventListener("touchend", e => {
+    if (startY && e.changedTouches.length === 1 && e.changedTouches[0].clientY - startY > 70) {
+      Kt();
+      Ci(1, !0);
+    }
+    startY = 0;
+  }, { passive: true });
+})();
+
 dispatchEvent(new Event("resize"));
 requestAnimationFrame(moveDockPill);
 addEventListener("resize", () => requestAnimationFrame(moveDockPill));
@@ -8315,6 +8440,7 @@ var Lo = matchMedia("(prefers-reduced-motion: reduce)"),
     tourBarAnim = null;
 ge("#details").inert = !0;
 
+let detailSwapTimer = null;
 function Ci(i, fromBack = !1) {
   kt.classList.add("interacted");
   ge("#anchors").inert = i > 1;
@@ -8328,40 +8454,18 @@ function Ci(i, fromBack = !1) {
   bn.classList.toggle("detail", i !== 1);
 
   if (i > 1) {
-    let n = Qs[i - 2];
-    let dIdx = ge("#detailIndex"); if (dIdx) dIdx.textContent = "0" + (i - 1) + " / 09";
-    let dDom = ge("#detailDomain"); if (dDom) dDom.textContent = n[6];
-    let dEn = ge("#detailEn"); if (dEn) dEn.textContent = n[1];
-    ge("#detailTitle").textContent = n[0];
-    let img = ge("#detailImg");
-    if (img) {
-      img.src = ZONE_IMGS[i - 2] || "assets/zones/level.webp";
-      img.alt = n[0] + "实景图";
-    }
-    ge("#detailDesc").textContent = n[7];
-    ge("#tech").textContent = n[8];
-
-    let cta = ge("#detailCta");
-    let ctaText = ge("#detailCtaText");
-    if (i === 2) {
-      cta.setAttribute("href", "#live-replay");
-      cta.dataset.evalIdx = "";
-      ctaText.textContent = "查看动捕与测力回放";
+    let dc = ge("#detailContent");
+    if (wasDetail && dc && !Lo.matches) {
+      clearTimeout(detailSwapTimer);
+      dc.classList.add("is-swapping");
+      detailSwapTimer = setTimeout(() => {
+        renderDetailContent(i);
+        ge("#details").scrollTop = 0;
+        requestAnimationFrame(() => dc.classList.remove("is-swapping"));
+      }, 120);
     } else {
-      cta.setAttribute("href", "#evaluation");
-      cta.dataset.evalIdx = String(n[9]);
-      ctaText.textContent = "查看「" + n[6] + "」评价指标";
-    }
-    ge("#details").scrollTop = 0;
-
-    if (wasDetail && !Lo.matches) {
-      ge("#details").animate(
-        [
-          { opacity: 0.45, transform: "translate3d(0, calc(-50% + 8px), 0)" },
-          { opacity: 1, transform: "translate3d(0, -50%, 0)" }
-        ],
-        { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-      );
+      renderDetailContent(i);
+      ge("#details").scrollTop = 0;
     }
   }
 
@@ -8581,7 +8685,7 @@ document.addEventListener("keydown", i => {
 
 
 
-// Seamless blurred feathered opening splash once 3D scene has painted 2 frames
+// Slimmed feathered opening splash (<= 800ms, 2.5s fallback) + one-time hotspot ring hint
 const splashStartAt = performance.now();
 const splashEl = ge("#heroSplash");
 let heroRevealTriggered = !1;
@@ -8589,7 +8693,7 @@ function triggerHeroReveal(fast) {
   if (heroRevealTriggered) return;
   heroRevealTriggered = !0;
   let reduced = Lo && Lo.matches;
-  let minDwell = fast || reduced ? 0 : 180;
+  let minDwell = fast || reduced ? 0 : 120;
   let waitMore = Math.max(0, minDwell - (performance.now() - splashStartAt));
   setTimeout(() => {
     bn.classList.add("hero-revealed");
@@ -8597,7 +8701,13 @@ function triggerHeroReveal(fast) {
     setTimeout(() => {
       bn.classList.add("hero-settled");
       if (splashEl) splashEl.hidden = !0;
-    }, reduced ? 80 : 1220);
+      if (!reduced) {
+        bt(".anchor").forEach((a, idx) => {
+          setTimeout(() => a.classList.add("hint-ring"), idx * 80);
+          setTimeout(() => a.classList.remove("hint-ring"), idx * 80 + 950);
+        });
+      }
+    }, reduced ? 40 : 620);
   }, waitMore);
 }
 let renderedFrames = 0;
@@ -8607,14 +8717,17 @@ window.__bsrMark3dFrame = () => {
     triggerHeroReveal(!1);
   }
 };
+if (labLang === "en") window.__bsrSetLabLang("en");
 if (location.hash && location.hash !== "#lab") triggerHeroReveal(!0);
-setTimeout(() => triggerHeroReveal(!0), 4200);
+setTimeout(() => triggerHeroReveal(!0), 2500);
 
 Iu().catch(i => {
   console.warn("3D lab fallback:", i && i.message ? i.message : i);
+  bn.classList.remove("live");
   bn.classList.add("offline", "rest");
   let fb = ge("#fallback");
   if (fb) fb.hidden = !1;
+  zc();
   triggerHeroReveal(!0);
   dispatchEvent(new Event("resize"));
 });

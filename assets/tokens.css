@@ -1,0 +1,130 @@
+/* ==========================================================================
+   BSR — Design Tokens v5 "Precision"
+   Monochrome-first, editorial scale, brand blue reserved for links & focus.
+   Token names are kept stable (shared with hero3d.css and replay.html).
+   ========================================================================== */
+
+@font-face {
+  font-family: "BSR Inter";
+  src: url("fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2197, U+2212, U+2215, U+2264-2265, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "BSR Noto Sans SC";
+  src: url("fonts/noto-sans-sc-subset.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BSR JetBrains Mono";
+  src: url("fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BSR JetBrains Mono";
+  src: url("fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* === Typography === */
+  --font: "BSR Inter", "BSR Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --mono: "BSR JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Editorial type scale */
+  --text-display:  clamp(44px, 5.6vw, 84px);
+  --text-hero:     clamp(40px, 4.4vw, 68px);
+  --text-hero-sub: clamp(18px, 1.35vw, 21px);
+  --text-h1:       clamp(40px, 4.8vw, 72px);
+  --text-h2:       clamp(36px, 4.4vw, 64px);
+  --text-h3-lg:    clamp(24px, 2vw, 30px);
+  --text-h3:       22px;
+  --text-lead:     clamp(18px, 1.35vw, 21px);
+  --text-body:     17px;
+  --text-ui:       14px;
+  --text-caption:  13px;
+  --text-mono-xs:  12px;
+
+  /* === Neutral family (cool, Apple-grade) === */
+  --bg:            #ffffff;
+  --bg-2:          #f5f5f7;
+  --bg-3:          #ececef;
+  --ink:           #0b0b0d;
+  --ink-2:         #2c2c30;
+  --ink-3:         #6e6e73;
+  --ink-4:         #8e8e93;
+  --ink-mute:      #b4b4b9;
+  --line:          rgba(0, 0, 0, 0.08);
+  --line-2:        rgba(0, 0, 0, 0.14);
+
+  /* Brand accent — links, focus, live data only */
+  --accent:        #0066dc;
+  --accent-hover:  #0052b3;
+  --accent-dark:   #4d9fff;
+  --accent-wash:   rgba(0, 102, 220, 0.08);
+
+  /* Dark chapter */
+  --dark-bg:       #000000;
+  --dark-surface:  #111113;
+  --dark-elevated: #1c1c1f;
+  --dark-ink:      #f5f5f7;
+  --dark-ink-2:    #d2d2d7;
+  --dark-ink-3:    #a1a1a6;
+  --dark-ink-4:    #6e6e73;
+  --dark-line:     rgba(255, 255, 255, 0.1);
+  --dark-line-2:   rgba(255, 255, 255, 0.18);
+
+  /* Status */
+  --status-ok:     #1f9d55;
+  --status-err:    #d92d20;
+
+  /* Legacy aliases */
+  --bg-subtle:     var(--bg-2);
+  --bg-stage:      var(--bg-3);
+  --bg-pill:       var(--bg-2);
+  --muted:         var(--ink-3);
+  --subtle:        var(--ink-4);
+  --line-strong:   var(--line-2);
+  --blue:          var(--accent);
+  --blue-deep:     var(--accent-hover);
+  --blue-soft:     var(--accent-wash);
+
+  /* === Layout === */
+  --nav-h:         60px;
+  --max-w:         1280px;
+  --gutter:        clamp(20px, 4vw, 48px);
+  --section-py:    clamp(112px, 12vw, 192px);
+  --head-gap:      clamp(56px, 6vw, 88px);
+
+  /* === Radii === */
+  --radius-ctrl:   12px;
+  --radius-inner:  18px;
+  --radius-card:   28px;
+  --radius-pill:   999px;
+  --radius-sm:     var(--radius-ctrl);
+  --radius-md:     var(--radius-inner);
+  --radius-lg:     var(--radius-card);
+
+  /* === Shadows (soft, neutral, rare) === */
+  --shadow-xs:     0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm:     0 2px 8px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md:     0 10px 30px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-lg:     0 30px 80px rgba(0, 0, 0, 0.12), 0 6px 16px rgba(0, 0, 0, 0.05);
+
+  /* === Motion === */
+  --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy:   cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+}
