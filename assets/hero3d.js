@@ -7381,49 +7381,65 @@ var oi = i => document.querySelector(i),
     kn = new ft(35, 1, 0.18, 220),
     ai = new as,
     ZONE_IMGS = [
-      "assets/zones/level.webp",
-      "assets/zones/ramp.webp",
-      "assets/zones/stairs.webp",
-      "assets/zones/a_frame.webp",
-      "assets/zones/v_channel.webp",
-      "assets/zones/m_wave.webp",
-      "assets/zones/stepped.webp",
-      "assets/zones/treadmill.webp",
-      "assets/zones/lift.webp"
+      "assets/zones/level.webp?v=fae710fc",
+      "assets/zones/ramp.webp?v=165e3d3d",
+      "assets/zones/stairs.webp?v=e94e54eb",
+      "assets/zones/a_frame.webp?v=4de515df",
+      "assets/zones/v_channel.webp?v=17407ab0",
+      "assets/zones/m_wave.webp?v=6051f993",
+      "assets/zones/stepped.webp?v=81f04805",
+      "assets/zones/treadmill.webp?v=ac25f562",
+      "assets/zones/lift.webp?v=084f7700"
     ],
     Qs = [
-      ["平面场地", "Level Ground", [-2.75, 0.57, 1.0], 0.57, 0.42, 3.35, "基础移动", "40 块十字测力阵列，精确对齐全身动捕与足底六维反力，量化直行、转向步态与对称性。", "40 块测力板 · 400 × 400 mm · 1,000 Hz", 0],
-      ["可调角度斜坡", "Adjustable Incline Slope", [4.44, 1.19, -5.35], 0.45, 0.48, 5.55, "地形适应", "有效坡面 3000 × 2000 mm（过渡平台 ≥ 1000 mm），0°~30° 连续调角，居中 2×6 测力阵列。", "坡角 0°~30°（≤0.2°）· 12 块 500 × 500 mm · 500 kg", 2],
-      ["可调高度楼梯", "Adjustable-Step Staircase", [-4.06, 1.33, -5.35], -0.59, 0.51, 5.7, "地形适应", "9 级有效台阶 + 顶部平台，踏高 80~200 mm 连续调节，每级配 2 块共 18 块六维测力板。", "踏高 80~200 mm（≤1 mm）· 18 块 400 × 400 mm · 500 kg", 1],
-      ["可调角度 A 型场地", "Transverse Terrain (A-Frame)", [-0.48, -0.04, -0.55], -0.56, 0.54, 2.43, "地形适应", "2×6 模块化测力阵列对称抬升形成脊线坡面，支持 A/V 型自动切换与横向倾角连续调节。", "横向倾角 -15°~+15°（≤0.2°）· 500 × 500 mm · 500 kg", 1],
-      ["可调角度 V 型场地", "Transverse Terrain (V-Channel)", [1.06, -0.04, -0.55], -0.56, 0.54, 2.43, "地形适应", "两侧抬升形成 V 型谷道，与 A 型一键自动切换，左右分区测量内倾坡面侧向反力与双腿协调。", "横向倾角 -15°~+15°（A/V 切换）· 500 × 500 mm · 500 kg", 1],
-      ["可调角度 M 型场地", "Longitudinal Terrain (M-Wave)", [2.6, -0.04, -0.55], -1.07, 0.53, 2.28, "地形适应", "沿行进方向分 6 段交替上下倾构成三峰波浪地形，考核连续越峰入谷落脚与俯仰控制。", "纵向倾角 -15°~+15°（≤0.2°）· 6 段 2×6 阵列 · 500 kg", 1],
-      ["可调高度阶梯场地", "Longitudinal Stepped Terrain", [4.14, -0.04, -0.55], -1.04, 0.53, 2.95, "地形适应", "与 M 型一键切换水平错落阶梯，6 段独立升降行程 ≥ 88 mm，考核高低落差步态与冲击吸收。", "升降行程 ≥ 88 mm（≤1 mm）· 500 × 500 mm · 500 kg", 1],
-      ["测力跑台", "Force Treadmill", [4.65, 0.92, 3.35], -0.89, 0.36, 3.46, "持久与可靠", "连续同步采集长时走跑步态与能耗数据，支持运输代价（COT）、续航及性能退化评估。", "连续走跑测力 · 持久与能耗评估", 4],
-      ["升降台（可调攀越）", "Adjustable Lift Platform", [0, 0.54, 4.9], -0.42, 0.79, 3.45, "恢复与安全", "剪叉式双伺服电动缸精确调节攀越高度，验证高台攀越、重心转移与高差环境安全恢复。", "双伺服电动缸 · 上下限位 · 气动机械锁", 5]
+      ["平面场地", "Level Ground", [-2.75, 0.62, 0.90], 0.56, 0.46, 3.45, "基础移动", "40 块十字测力阵列直接置于地面之上，精确对齐全身动捕与足底六维反力，量化直行、转向步态与对称性。", "40 块测力板 · 400 × 400 mm · 1,000 Hz", 0],
+      ["可调角度斜坡", "Adjustable Incline Slope", [3.02, 1.46, -5.35], -0.20, 0.64, 5.85, "地形适应", "有效坡面 3000 × 1000 mm（过渡平台 ≥ 1000 mm），0°~30° 连续调角，全坡面满铺 2×6 六维测力阵列。", "坡角 0°~30°（≤0.2°）· 12 块 500 × 500 mm · 可承载 500 kg", 2],
+      ["可调高度楼梯", "Adjustable-Step Staircase", [-2.15, 1.46, -5.35], -0.78, 0.62, 5.90, "地形适应", "10 级等踏高电控升降台阶，踏高 80~200 mm 连续调节，每级配 2 块共 20 块六维测力板。", "踏高 80~200 mm（≤1 mm）· 20 块 400 × 400 mm · 可承载 500 kg", 1],
+      ["可调角度 A 型场地", "Transverse Terrain (A-Frame)", [-0.48, 0.16, -0.55], -0.48, 0.62, 2.60, "地形适应", "2×6 模块化测力阵列置于地面之上对称抬升形成脊线坡面，支持 A/V 型自动切换与横向倾角连续调节。", "横向倾角 -15°~+15°（≤0.2°）· 500 × 500 mm · 可承载 500 kg", 1],
+      ["可调角度 V 型场地", "Transverse Terrain (V-Channel)", [1.06, 0.16, -0.55], -0.48, 0.62, 2.60, "地形适应", "地面模块化底座两侧抬升形成 V 型谷道，与 A 型一键自动切换，测量内倾坡面侧向反力与双腿协调。", "横向倾角 -15°~+15°（A/V 切换）· 500 × 500 mm · 可承载 500 kg", 1],
+      ["可调角度 M 型场地", "Longitudinal Terrain (M-Wave)", [2.60, 0.16, -0.55], -0.84, 0.58, 2.60, "地形适应", "沿行进方向分 6 段交替上下倾构成三峰波浪地形，考核连续越峰入谷落脚与俯仰控制。", "纵向倾角 -15°~+15°（≤0.2°）· 6 段 2×6 阵列 · 可承载 500 kg", 1],
+      ["可调高度阶梯场地", "Longitudinal Stepped Terrain", [4.14, 0.16, -0.55], -0.84, 0.58, 3.05, "地形适应", "与 M 型一键切换水平错落阶梯，6 段独立升降行程 ≥ 88 mm，考核高低落差步态与冲击吸收。", "升降行程 ≥ 88 mm（≤1 mm）· 500 × 500 mm · 可承载 500 kg", 1],
+      ["测力跑台", "Force Treadmill", [4.65, 1.12, 3.35], -0.76, 0.36, 4.00, "持久与可靠", "宽幅无扶手机器人专用跑台与一体式保护吊架，连续同步采集长时走跑步态与能耗数据。", "宽幅一体化吊架 · 连续走跑六维测力", 4],
+      ["升降台（可调攀越）", "Adjustable Lift Platform", [0.06, 0.50, 4.90], 0.38, 0.62, 3.85, "恢复与安全", "剪叉式双伺服电动缸精准调节攀越高度，验证高台攀越、重心转移与高差环境安全恢复。", "双伺服电动缸 · 上下限位 · 气动机械锁", 5]
     ],
     wu = [
-      [-2.75, 0.24, 0.98],
-      [4.3, 1.1, -5.35],
-      [-4.14, 1.19, -5.35],
-      [-0.48, 0.21, 0.88],
-      [1.06, 0.14, -1.48],
-      [2.6, 0.2, 0.59],
-      [4.14, 0.21, -1.81],
-      [4.65, 0.82, 3.35],
-      [0.12, 0.52, 4.9]
+      [-2.75, 0.28, 0.98],
+      [2.85, 1.18, -5.35],
+      [-2.48, 1.05, -5.35],
+      [-0.48, 0.34, 0.88],
+      [1.06, 0.28, -1.48],
+      [2.60, 0.34, 0.59],
+      [4.14, 0.34, -1.81],
+      [4.65, 1.28, 3.35],
+      [0.12, 0.54, 4.9]
     ].map(i => new L(...i)),
     bu = [
-      [0.47684983663805147, 0.6146226629105854],
-      [0.43149403999065566, 0.4263051847839139],
-      [0.28348271791053903, 0.5404344441472814],
-      [0.5115191869782024, 0.5748283513405089],
-      [0.4742900059384497, 0.5306046651729671],
-      [0.5497097159696266, 0.5240793808742782],
-      [0.5116645097940755, 0.4822939295032039],
-      [0.6499283892828449, 0.49799926588579474],
-      [0.6343235161517099, 0.595081818597378]
+      [0.4158, 0.6260],
+      [0.5174, 0.3315],
+      [0.2642, 0.4418],
+      [0.4908, 0.5774],
+      [0.4931, 0.4882],
+      [0.5818, 0.5150],
+      [0.5764, 0.4318],
+      [0.7118, 0.5218],
+      [0.6038, 0.6882]
     ],
+    ZONE_FOCUS_RADII = [3.4, 3.8, 3.8, 2.2, 2.2, 2.2, 2.4, 2.9, 2.4],
+    focusUniforms = {
+      uFocusPos: { value: new L(0.53, 0, -0.15) },
+      uFocusRadius: { value: 12.0 },
+      uFocusMix: { value: 0.0 }
+    },
+    focusMix = 0,
+    focusPosCur = new L(0.53, 0, -0.15),
+    focusRadiusCur = 12.0,
+    rigKeyLight = null,
+    rigFillLight = null,
+    rigRimLight = null,
+    rigHemiLight = null,
+    rigFocusSpot = null,
+    rigFocusRim = null,
+    lastShadowKey = "", 
     Ks = () => document.querySelectorAll(".anchor"),
     Oc = [],
     Ru = [],
@@ -7492,9 +7508,10 @@ function zc() {
 
 function kc(i) {
   let e = Qs[i - 2];
-  if (!e) return [0.53, 1.65, -0.15, -1.034, 0.471, 32.5 * lt / Ri, 39, vo, yo];
+  if (!e) return [0.45, 1.22, -0.15, -0.56, 0.745, 34.0 * lt / Ri, 39.5, vo, yo];
   let t = Math.max(e[5] * Bc * (Hn ? 1.92 : 1.18), e[5] * (Hn ? 1.24 : 2.02));
-  return [...e[2], e[3], e[4], t, t * 0.98, Hn ? 0.5 : 0.665, Hn ? 0.30 : 0.455];
+  let yd = (i === 3 || i === 4) ? (Hn ? 0.33 : 0.515) : (Hn ? 0.30 : 0.465);
+  return [...e[2], e[3], e[4], t, t * 0.98, Hn ? 0.5 : 0.665, yd];
 }
 
 let labVisible = !0;
@@ -7644,6 +7661,64 @@ function C0(now, dtMs) {
     curParallaxPitch = targetPP;
   }
 
+  // Update dynamic architectural focus lighting & adaptive tight shadow frustum
+  let targetMix = _s > 1 ? 1 : 0;
+  let targetPos = _s > 1 ? Qs[_s - 2][2] : [0.53, 0, -0.15];
+  let targetRad = _s > 1 ? ZONE_FOCUS_RADII[_s - 2] : 12.0;
+  let fAlpha = $s.matches ? 1 : 1 - Math.exp(-dtMs / 190);
+  let prevMix = focusMix;
+  focusMix = Math.abs(targetMix - focusMix) < 5e-4 ? targetMix : Uc(focusMix, targetMix, fAlpha);
+  focusPosCur.x = Uc(focusPosCur.x, targetPos[0], fAlpha);
+  focusPosCur.y = Uc(focusPosCur.y, targetPos[1] * 0.25, fAlpha);
+  focusPosCur.z = Uc(focusPosCur.z, targetPos[2], fAlpha);
+  focusRadiusCur = Uc(focusRadiusCur, targetRad, fAlpha);
+  if (focusMix !== prevMix || Math.abs(targetMix - focusMix) >= 5e-4) active = !0;
+
+  focusUniforms.uFocusMix.value = focusMix;
+  focusUniforms.uFocusPos.value.copy(focusPosCur);
+  focusUniforms.uFocusRadius.value = focusRadiusCur;
+
+  if (rigKeyLight) {
+    rigKeyLight.intensity = Uc(2.85, 1.82, focusMix);
+    rigFillLight.intensity = Uc(0.64, 0.42, focusMix);
+    if (rigRimLight) rigRimLight.intensity = Uc(0.78, 0.48, focusMix);
+    rigHemiLight.intensity = Uc(0.50, 0.36, focusMix);
+
+    let shCx = Uc(0.53, focusPosCur.x, focusMix);
+    let shCz = Uc(-0.15, focusPosCur.z, focusMix);
+    let shHalf = Uc(9.4, Math.max(2.6, focusRadiusCur * 1.18), focusMix);
+    let shKey = shCx.toFixed(2) + "|" + shCz.toFixed(2) + "|" + shHalf.toFixed(2);
+    if (shKey !== lastShadowKey) {
+      lastShadowKey = shKey;
+      rigKeyLight.position.set(shCx - 7.33, 12.8, shCz - 4.85);
+      rigKeyLight.target.position.set(shCx, 0, shCz);
+      rigKeyLight.target.updateMatrixWorld();
+      let sc = rigKeyLight.shadow.camera;
+      sc.left = -shHalf;
+      sc.right = shHalf;
+      sc.bottom = -shHalf * 1.04;
+      sc.top = shHalf * 1.04;
+      sc.updateProjectionMatrix();
+      yt.shadowMap.needsUpdate = !0;
+    }
+
+    if (rigFocusSpot) {
+      rigFocusSpot.intensity = 16.8 * focusMix;
+      rigFocusSpot.position.set(focusPosCur.x - 2.6, 6.2, focusPosCur.z + 3.0);
+      rigFocusSpot.target.position.set(focusPosCur.x, Math.max(0.2, focusPosCur.y), focusPosCur.z);
+      rigFocusSpot.target.updateMatrixWorld();
+    }
+    if (rigFocusRim) {
+      let yawNow = Zt[3] + curParallaxYaw;
+      rigFocusRim.intensity = 5.4 * focusMix;
+      rigFocusRim.position.set(
+        focusPosCur.x - Math.sin(yawNow) * 2.8,
+        2.55,
+        focusPosCur.z - Math.cos(yawNow) * 2.8
+      );
+    }
+  }
+
   // Update instantaneous velocity
   for (let k = 0; k < 9; k++) {
     camVel[k] = Uc(camVel[k], (Zt[k] - prev[k]) / dtSec, 0.35);
@@ -7674,8 +7749,8 @@ function L0(now) {
   kn.setViewOffset(lt, Lt, (0.5 - u) * lt, (0.5 - d) * Lt, lt, Lt);
   kn.updateMatrixWorld();
 
-  // Seamlessly fade overhead camera truss & IR points when zoomed inside a station
-  let p = T0(h, 12.5, 25.5);
+  // Seamlessly fade overhead camera truss & IR points when zoomed inside a station (unless forced for Mocap pillar capture)
+  let p = window.__bsrForceTruss ? 1.0 : T0(h, 12.5, 25.5);
   let g = ai.getObjectByName("cameraLights");
   if (g) {
     g.material.uniforms.opacity.value = p;
@@ -7709,7 +7784,7 @@ function L0(now) {
 function Fc() {
   zc();
   if (!fn) return;
-  Eo = Math.min(devicePixelRatio, Sn ? 1.15 : 1.85, Math.sqrt((Sn ? 95e4 : 360e4) / (lt * Lt)));
+  Eo = Math.min(devicePixelRatio, Sn ? 1.0 : 2.0, Math.sqrt((Sn ? 80e4 : 420e4) / (lt * Lt)));
   yt.setPixelRatio(Eo);
   yt.setSize(lt, Lt);
   St = null;
@@ -7724,7 +7799,7 @@ zc();
 addEventListener("resize", Fc);
 
 function Tu(i) {
-  if (_s !== 1 || St || kt.classList.contains("clean")) return -1;
+  if (St || kt.classList.contains("clean")) return -1;
   let e = sn.getBoundingClientRect();
   Au.setFromCamera({
     x: (i.clientX - e.left) / lt * 2 - 1,
@@ -7835,7 +7910,13 @@ function P0() {
     if (s.type !== "pointercancel") {
       if (ms < 5) {
         let r = Tu(s);
-        if (r >= 0) Ks()[r].click();
+        if (r >= 0) {
+          if (_s === 1) Ks()[r].click();
+          else if (r + 2 !== _s) { Kt(); Ci(r + 2); }
+        } else if (_s > 1) {
+          Kt();
+          Ci(1, !0);
+        }
         return;
       }
       if (!$s.matches && s.timeStamp - xo < 65) {
@@ -7847,227 +7928,128 @@ function P0() {
   };
 }
 
-// Procedural CNC-milled / laser-engraved recessed PBR logo on the Lift Platform
-// Uses a true 2D Euclidean chamfer distance field (5.5px bevel wall) so the milled 45° inner wall
-// catches real Three.js directional + environment reflections crisply at both 3.5m and close-up range.
-async function buildEngravedLiftLogo(renderer) {
-  let logoImg = document.querySelector(".brand img");
-  await logoImg.decode();
+// ==========================================================================
+// 1:1 WYSIWYG BLENDER SINGLE-SOURCE-OF-TRUTH WEBGL STUDIO LOADER
+// (All 3D geometry, G1 CAD robots, SolidWorks twin-hoist slope/stairs,
+//  robotic treadmill, load cell & CNC lift logo live in BSR_LRDT_Lab_Master.blend)
+// ==========================================================================
 
-  const W = 1536, H = 360, PAD = 28;
-  const drawW = W - PAD * 2, drawH = H - PAD * 2;
+function buildStudioPMREM(renderer) {
+  // High-contrast industrial product-photography cyclorama with dark negative-fill ceiling gaps
+  // between crisp overhead softbox banks + warm West clerestory key & cool East sky fill!
+  let envScene = new as();
+  let domeMat = new Bt({ color: new Se(0.085, 0.102, 0.132), side: Rt });
+  let dome = new Xe(new Ai(36, 24, 36), domeMat);
+  dome.position.set(0, 8, 0);
+  envScene.add(dome);
 
-  // 1. Rasterize ultra-sharp SVG alpha silhouette
-  let maskCanvas = document.createElement("canvas");
-  maskCanvas.width = W;
-  maskCanvas.height = H;
-  let mCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
-  mCtx.clearRect(0, 0, W, H);
-  mCtx.drawImage(logoImg, PAD, PAD, drawW, drawH);
-  let srcData = mCtx.getImageData(0, 0, W, H).data;
+  let floorBounce = new Xe(new Ai(32, 0.2, 32), new Bt({ color: new Se(0.34, 0.37, 0.42) }));
+  floorBounce.position.set(0, -3.2, 0);
+  envScene.add(floorBounce);
 
-  const N = W * H;
-  let alphaRaw = new Float32Array(N);
-  // 2. Fast 2-pass Chamfer Distance Transform inward from stroke perimeter
-  const INF = 1e4;
-  let distIn = new Float32Array(N);
-  for (let i = 0; i < N; i++) {
-    let a = srcData[i * 4 + 3] / 255;
-    alphaRaw[i] = a;
-    distIn[i] = a > 0.25 ? INF : 0;
+  let horizonBand = new Xe(new Ai(35, 3.6, 35), new Bt({ color: new Se(0.24, 0.27, 0.32), side: Rt }));
+  horizonBand.position.set(0, 0.4, 0);
+  envScene.add(horizonBand);
+
+  let softCore = new Bt({ color: new Se(2.45, 2.52, 2.62) });
+  let softHalo = new Bt({ color: new Se(0.95, 1.02, 1.14) });
+  for (let z of [-6.8, -2.2, 2.4, 7.0]) {
+    let halo = new Xe(new Ai(13.5, 0.08, 2.15), softHalo);
+    halo.position.set(0.4, 10.65, z);
+    let strip = new Xe(new Ai(11.8, 0.12, 1.18), softCore);
+    strip.position.set(0.4, 10.50, z);
+    envScene.add(halo, strip);
   }
-  const D1 = 1.0, D2 = 1.4142;
-  // Forward pass
-  for (let y = 1; y < H - 1; y++) {
-    let row = y * W;
-    for (let x = 1; x < W - 1; x++) {
-      let idx = row + x;
-      let d = distIn[idx];
-      if (d > 0) {
-        let m = Math.min(
-          distIn[idx - 1] + D1,
-          distIn[idx - W] + D1,
-          distIn[idx - W - 1] + D2,
-          distIn[idx - W + 1] + D2
+
+  let westKey = new Xe(new Ai(0.25, 6.2, 13.5), new Bt({ color: new Se(2.65, 2.46, 2.22) }));
+  westKey.position.set(-14.5, 6.2, -2.0);
+  let eastCool = new Xe(new Ai(0.25, 5.4, 14.0), new Bt({ color: new Se(1.12, 1.38, 1.82) }));
+  eastCool.position.set(14.5, 4.6, 2.5);
+  let backRim = new Xe(new Ai(12.0, 3.8, 0.25), new Bt({ color: new Se(1.85, 1.96, 2.16) }));
+  backRim.position.set(2.5, 6.4, -14.5);
+  let frontFill = new Xe(new Ai(10.0, 3.0, 0.25), new Bt({ color: new Se(0.72, 0.80, 0.94) }));
+  frontFill.position.set(-1.5, 3.6, 14.5);
+  envScene.add(westKey, eastCool, backRim, frontFill);
+
+  let pmrem = new os(renderer);
+  let envTex = pmrem.fromScene(envScene, 0.026).texture;
+  pmrem.dispose();
+  return envTex;
+}
+
+const GLSL_NOISE3_PARS = `
+float bsrHash3(vec3 p) {
+  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+  p += dot(p, p.yxz + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
+float bsrValNoise3(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(bsrHash3(i), bsrHash3(i + vec3(1.0, 0.0, 0.0)), f.x),
+        mix(bsrHash3(i + vec3(0.0, 1.0, 0.0)), bsrHash3(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+    mix(mix(bsrHash3(i + vec3(0.0, 0.0, 1.0)), bsrHash3(i + vec3(1.0, 0.0, 1.0)), f.x),
+        mix(bsrHash3(i + vec3(0.0, 1.0, 1.0)), bsrHash3(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z);
+}
+`;
+
+function injectStudioPBR(mat, surfParams = [180.0, 0.0, 0.18, 0.06]) {
+  // Single shared cache key across all standard/physical equipment & robot materials (<160ms one-time compile!)
+  mat.customProgramCacheKey = () => "bsr-studio-pbr-v9";
+  let uSurf = { value: new Je(surfParams[0], surfParams[1], surfParams[2], surfParams[3]) };
+  mat.onBeforeCompile = shader => {
+    shader.uniforms.uFocusPos = focusUniforms.uFocusPos;
+    shader.uniforms.uFocusRadius = focusUniforms.uFocusRadius;
+    shader.uniforms.uFocusMix = focusUniforms.uFocusMix;
+    shader.uniforms.uSurfParams = uSurf;
+    shader.vertexShader =
+      "varying vec3 bsrWPos;\nvarying vec3 bsrLPos;\nvarying vec3 bsrWNrm;\n" +
+      shader.vertexShader
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\n bsrLPos = position;")
+        .replace(
+          "#include <worldpos_vertex>",
+          "#include <worldpos_vertex>\n bsrWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n bsrWNrm = normalize(mat3(modelMatrix) * objectNormal + vec3(0.0, 1e-6, 0.0));"
         );
-        if (m < d) distIn[idx] = m;
-      }
-    }
-  }
-  // Backward pass
-  for (let y = H - 2; y >= 1; y--) {
-    let row = y * W;
-    for (let x = W - 2; x >= 1; x--) {
-      let idx = row + x;
-      let d = distIn[idx];
-      if (d > 0) {
-        let m = Math.min(
-          distIn[idx + 1] + D1,
-          distIn[idx + W] + D1,
-          distIn[idx + W + 1] + D2,
-          distIn[idx + W - 1] + D2
+    shader.fragmentShader =
+      "uniform vec3 uFocusPos;\nuniform float uFocusRadius;\nuniform float uFocusMix;\nuniform vec4 uSurfParams;\n" +
+      "varying vec3 bsrWPos;\nvarying vec3 bsrLPos;\nvarying vec3 bsrWNrm;\n" +
+      GLSL_NOISE3_PARS +
+      shader.fragmentShader
+        .replace(
+          "#include <normal_fragment_maps>",
+          `#include <normal_fragment_maps>
+          if (uSurfParams.y > 1e-6) {
+            vec3 dSTdx = dFdx(vViewPosition);
+            vec3 dSTdy = dFdy(vViewPosition);
+            float pxWorld = max(length(dSTdx), length(dSTdy));
+            float nyq = smoothstep(0.85, 0.24, uSurfParams.x * pxWorld);
+            if (uSurfParams.y * nyq > 1e-7) {
+              float hMicro = bsrValNoise3(bsrLPos * uSurfParams.x);
+              vec3 R1 = cross(dSTdy, normal);
+              vec3 R2 = cross(normal, dSTdx);
+              float fDet = dot(dSTdx, R1);
+              if (abs(fDet) > 1e-12) {
+                vec3 vGrad = sign(fDet) * (dFdx(hMicro) * R1 + dFdy(hMicro) * R2);
+                normal = normalize(abs(fDet) * normal - (uSurfParams.y * nyq) * vGrad);
+              }
+            }
+          }`
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `float groundProx = exp(-max(0.0, bsrWPos.y) * 7.2);
+          float downBias = clamp(0.64 - 0.36 * bsrWNrm.y, 0.16, 1.0);
+          float studioAO = 1.0 - uSurfParams.z * groundProx * downBias;
+          float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+          float studioContour = 1.0 - uSurfParams.w * pow(1.0 - ndv, 2.4);
+          float fDist = length(bsrWPos.xz - uFocusPos.xz);
+          float fAtt = 1.0 - 0.32 * uFocusMix * smoothstep(uFocusRadius, uFocusRadius * 2.42, fDist);
+          outgoingLight *= studioAO * studioContour * fAtt;
+          #include <opaque_fragment>`
         );
-        if (m < d) distIn[idx] = m;
-      }
-    }
-  }
-
-  // Smooth recessed heightfield: 0 on flat metal deck, -1 on milled cavity floor
-  // BEVEL_W = 5.5px (~3.8mm real-world 45° CNC chamfer — crisp & unmistakable without looking thick/pasted)
-  const BEVEL_W = 5.5;
-  let rawHF = new Float32Array(N);
-  for (let i = 0; i < N; i++) {
-    let t = rn(distIn[i] / BEVEL_W, 0, 1);
-    // Smooth cosine/hermite chamfer profile dipping into the metal
-    let smooth = t * t * (3 - 2 * t);
-    rawHF[i] = -smooth * rn(alphaRaw[i] * 1.4, 0, 1);
-  }
-  // Light 1px anti-aliasing pass on heightfield for silky bevel normals
-  let heightF = new Float32Array(N);
-  for (let y = 1; y < H - 1; y++) {
-    let row = y * W;
-    for (let x = 1; x < W - 1; x++) {
-      let i = row + x;
-      heightF[i] = (
-        rawHF[i] * 4 +
-        rawHF[i - 1] + rawHF[i + 1] + rawHF[i - W] + rawHF[i + W]
-      ) * 0.125;
-    }
-  }
-
-  // 3. Synthesize Albedo+Alpha, Tangent-Space Normal Map, and Roughness Map
-  let albCanvas = document.createElement("canvas");
-  albCanvas.width = W; albCanvas.height = H;
-  let albCtx = albCanvas.getContext("2d");
-  let albImg = albCtx.createImageData(W, H);
-  let albD = albImg.data;
-
-  let nrmCanvas = document.createElement("canvas");
-  nrmCanvas.width = W; nrmCanvas.height = H;
-  let nrmCtx = nrmCanvas.getContext("2d");
-  let nrmImg = nrmCtx.createImageData(W, H);
-  let nrmD = nrmImg.data;
-
-  let rghCanvas = document.createElement("canvas");
-  rghCanvas.width = W; rghCanvas.height = H;
-  let rghCtx = rghCanvas.getContext("2d");
-  let rghImg = rghCtx.createImageData(W, H);
-  let rghD = rghImg.data;
-
-  for (let y = 0; y < H; y++) {
-    let ym = y > 0 ? y - 1 : 0;
-    let yp = y < H - 1 ? y + 1 : H - 1;
-    for (let x = 0; x < W; x++) {
-      let xm = x > 0 ? x - 1 : 0;
-      let xp = x < W - 1 ? x + 1 : W - 1;
-      let idx = y * W + x;
-      let p4 = idx * 4;
-
-      let depth = -heightF[idx]; // 0 = untouched blue deck, 1 = full milled floor
-      let aMask = alphaRaw[idx];
-
-      // 3x3 Sobel gradient of recessed heightfield (wide smooth bevel slope)
-      let dx = (heightF[y * W + xp] - heightF[y * W + xm]) * 0.5;
-      let dy = (heightF[yp * W + x] - heightF[ym * W + x]) * 0.5;
-      let slope = Math.hypot(dx, dy);
-
-      // Fine horizontal brushed-metal micro-grain inside carved cavity floor
-      let grainSeed = Math.sin(x * 0.23 + y * 2.17) * 43758.5453;
-      let grain = (grainSeed - Math.floor(grainSeed) - 0.5) * 9 * depth;
-
-      // Directional bevel catchlight matching scene key light at (-6, 13, -4) -> (+X, +Z inner walls catch light!)
-      // Positive at bottom-right inner wall (dx > 0, dy > 0), negative at top-left inner wall (dx < 0, dy < 0)
-      let bevelDot = (dx * 0.52 + dy * 0.85) * 4.2;
-
-      // Natural recessed anodized steel-blue interior (harmonious with BluePaint deck rgb(49,87,132), NOT stark ink!)
-      let r = Uc(46, 22, depth) + grain;
-      let g = Uc(82, 40, depth) + grain;
-      let b = Uc(126, 66, depth) + grain;
-
-      if (bevelDot > 0.04) {
-        // Crisp, natural machined-metal chamfer glint on light-facing lower/right inner wall
-        let glint = rn((bevelDot - 0.04) * 1.15, 0, 1);
-        glint = glint * glint * (3 - 2 * glint);
-        r = Uc(r, 178, glint * 0.78);
-        g = Uc(g, 206, glint * 0.78);
-        b = Uc(b, 236, glint * 0.78);
-      } else if (bevelDot < -0.04) {
-        // Tactile recessed inner-wall shadow on upper/left edge facing away from light
-        let sh = rn((-bevelDot - 0.04) * 1.2, 0, 1);
-        r = Uc(r, 7, sh * 0.72);
-        g = Uc(g, 15, sh * 0.72);
-        b = Uc(b, 28, sh * 0.72);
-      }
-
-      // Clean perimeter alpha directly locked to the glyph cut — ZERO halo, ZERO rectangular seam
-      let edgeAlpha = rn(Math.max(aMask, slope * 2.2), 0, 1);
-
-      albD[p4]     = rn(Math.round(r), 0, 255);
-      albD[p4 + 1] = rn(Math.round(g), 0, 255);
-      albD[p4 + 2] = rn(Math.round(b), 0, 255);
-      albD[p4 + 3] = Math.round(edgeAlpha * 244);
-
-      // Strong physical 45° tangent-space normal map (+T=+X, +B=-Z=+V)
-      let nx = -dx * 5.2;
-      let ny =  dy * 5.2;
-      let nz = 1.0;
-      let invL = 1 / Math.hypot(nx, ny, nz);
-      nrmD[p4]     = Math.round((nx * invL * 0.5 + 0.5) * 255);
-      nrmD[p4 + 1] = Math.round((ny * invL * 0.5 + 0.5) * 255);
-      nrmD[p4 + 2] = Math.round((nz * invL * 0.5 + 0.5) * 255);
-      nrmD[p4 + 3] = 255;
-
-      // Roughness map: mirror-crisp CNC bevel (0.18), etched cavity floor (0.56), deck edge (0.38)
-      let bevelMask = rn(slope * 4.0, 0, 1);
-      let rough = Uc(Uc(0.38, 0.56, depth), 0.18, bevelMask);
-      let rv = rn(Math.round(rough * 255), 35, 220);
-      rghD[p4] = rghD[p4 + 1] = rghD[p4 + 2] = rv;
-      rghD[p4 + 3] = 255;
-    }
-  }
-
-  albCtx.putImageData(albImg, 0, 0);
-  nrmCtx.putImageData(nrmImg, 0, 0);
-  rghCtx.putImageData(rghImg, 0, 0);
-
-  let maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  let albTex = new Qr(albCanvas);
-  albTex.colorSpace = "srgb";
-  albTex.anisotropy = maxAniso;
-  albTex.needsUpdate = !0;
-
-  let nrmTex = new Qr(nrmCanvas);
-  nrmTex.anisotropy = maxAniso;
-  nrmTex.needsUpdate = !0;
-
-  let rghTex = new Qr(rghCanvas);
-  rghTex.anisotropy = maxAniso;
-  rghTex.needsUpdate = !0;
-
-  let mat = new On({
-    map: albTex,
-    normalMap: nrmTex,
-    roughnessMap: rghTex,
-    normalScale: new Ve(2.6, 2.6),
-    metalness: 0.42,
-    roughness: 1.0,
-    transparent: !0,
-    depthWrite: !1,
-    polygonOffset: !0,
-    polygonOffsetFactor: -2,
-    polygonOffsetUnits: -4
-  });
-
-  // Preserve exact physical glyph dimensions (1.10m x 0.228m) accounting for canvas padding
-  let planeW = 1.10 * (W / drawW);
-  let planeH = 0.227857 * (H / drawH);
-  let mesh = new Xe(new Fs(planeW, planeH), mat);
-  mesh.rotation.x = -Math.PI / 2;
-  mesh.position.set(0.2, 0.4207, 4.9);
-  mesh.receiveShadow = !0;
-  mesh.castShadow = !1;
-  mesh.renderOrder = 2;
-  return mesh;
+  };
 }
 
 async function Iu() {
@@ -8076,7 +8058,7 @@ async function Iu() {
       e = i.getExtension("WEBGL_debug_renderer_info");
   Sn = !!e && /swiftshader|llvmpipe|software|basic render/i.test(i.getParameter(e.UNMASKED_RENDERER_WEBGL));
 
-  let gzResp = await fetch("assets/lab_model.glb");
+  let gzResp = await fetch("assets/lab_model.glb?v=473bce6a", { mode: "cors", credentials: "same-origin" });
   if (!gzResp.ok) throw new Error("GLB HTTP " + gzResp.status);
   let gzBuf = await gzResp.arrayBuffer();
   let u8 = new Uint8Array(gzBuf);
@@ -8086,89 +8068,383 @@ async function Iu() {
     : gzBuf;
   let r = await new fo().parseAsync(s, ""),
       o = [],
-      a = new Map;
+      a = new Map(),
+      tmpBox = new Ht(),
+      tmpCtr = new L();
 
+  // Pure 1:1 WYSIWYG traversal of BSR_LRDT_Lab_Master.blend export (zero runtime mesh deletions or offset patches!)
   r.scene.updateMatrixWorld(!0);
   r.scene.traverse(y => {
-    if (y.name.startsWith("LUSTER_station")) {
-      o.push(...new L(0, 0, 0.082).applyMatrix4(y.matrixWorld).toArray());
+    if (!y.isMesh) return;
+    let ud = y.userData || {},
+        pud = (y.parent && y.parent.userData) || {};
+    if (ud.bsr_mocap_led || pud.bsr_mocap_led || y.name.startsWith("Mocap_CamLED_")) {
+      tmpBox.setFromObject(y).getCenter(tmpCtr);
+      o.push(tmpCtr.x, tmpCtr.y, tmpCtr.z);
+      return;
     }
-    // Skip unused glow bar and flat GLB LiftLogo quad (replaced by PBR CNC-engraved logo)
-    let nm = y.userData.name || y.name;
-    if (!y.isMesh || /^glow__(bar|ring)\.005$/.test(nm) || nm === "LiftLogo") return;
 
     let x = y.material,
-        T = x.name === "V06 Steel" || y.name.startsWith("Optics") || (y.name.startsWith("Clamp") && x.name !== "Aluminium"),
-        C = x.uuid + T;
-    if (!a.has(C)) a.set(C, { mat: x, tag: T, geo: [] });
-    a.get(C).geo.push(y.geometry.clone().applyMatrix4(y.matrixWorld));
+        matName = x?.name || "",
+        isTruss = !!(ud.bsr_truss || pud.bsr_truss || matName === "BSR_Truss_V06Steel" || /^(RIG_|Optics|Clamp)/.test(y.name)),
+        noCast = isTruss
+          || matName === "BSR_Monolithic_EpoxyFloor"
+          || matName === "BSR_Floor_ExpansionJoint"
+          || matName === "BSR_Plinth_IsolationPad"
+          || matName === "BSR_Safety_MeshGuard"
+          || matName === "BSR_Lift_Engraved_Logo"
+          || matName === "G1_HeadGlow_CyanLED";
+
+    let gWorld = y.geometry.clone().applyMatrix4(y.matrixWorld);
+    let hasTex = !!(x && (x.map || x.emissiveMap || x.normalMap || x.roughnessMap || x.metalnessMap));
+    if (!hasTex) {
+      if (gWorld.attributes.uv) gWorld.deleteAttribute("uv");
+      if (gWorld.attributes.uv1) gWorld.deleteAttribute("uv1");
+    }
+    if (gWorld.attributes.tangent) gWorld.deleteAttribute("tangent");
+    let attrSig = Object.keys(gWorld.attributes).sort().join(",") + (gWorld.index ? ":i" : ":n");
+    let key = x.uuid + "|" + (isTruss ? 1 : 0) + "|" + (noCast ? 1 : 0) + "|" + attrSig;
+    if (!a.has(key)) a.set(key, { mat: x, isTruss, noCast, geo: [] });
+    a.get(key).geo.push(gWorld);
   });
 
-  for (let { mat: y, tag: x, geo: T } of a.values()) {
-    let C = new Xe(_u(T), x ? y.clone() : y),
-        E = C.material;
-    if (!/^G1|HeadGlow/.test(E.name)) {
-      let w = E.color.r * 0.25 + E.color.g * 0.62 + E.color.b * 0.13;
-      E.color.setScalar(w * 0.66);
-      if (E.name === "V06 Steel") E.color.setRGB(0.235, 0.26, 0.306);
-      if (E.name === "Test blue" || E.name === "BluePaint" || E.name === "MeshGuard") {
-        E.color.setRGB(0.027, 0.093, 0.235);
+  let maxAniso = Math.min(8, yt.capabilities.getMaxAnisotropy());
+  for (let { mat: y, isTruss: x, noCast, geo: T } of a.values()) {
+    let merged = T.length === 1 ? T[0] : _u(T);
+    if (!merged) continue;
+    let E = y.clone();
+    if ("anisotropy" in E && !E.anisotropyMap && !E.map && !E.normalMap) {
+      E.anisotropy = 0;
+    }
+    for (let tMap of [E.map, E.emissiveMap, E.normalMap, E.roughnessMap, E.metalnessMap]) {
+      if (tMap) { tMap.anisotropy = maxAniso; tMap.needsUpdate = !0; }
+    }
+
+    let nm = E.name || "";
+    if (nm === "BSR_Monolithic_EpoxyFloor") {
+      E.color.setRGB(0.545, 0.575, 0.618);
+      E.metalness = 0.04;
+      E.roughness = 0.45;
+      E.envMapIntensity = 0.88;
+      if ("clearcoat" in E) {
+        E.clearcoat = 0.20;
+        E.clearcoatRoughness = 0.36;
       }
-      if (E.name === "Satin force tile") {
-        E.color.setRGB(0.227, 0.247, 0.282);
-        E.metalness = 0.37;
-        E.roughness = 0.47;
-        E.onBeforeCompile = H => {
-          H.vertexShader = `varying vec3 platePos;\n` + H.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\n platePos=position;`);
-          H.fragmentShader = `varying vec3 platePos;\n` + H.fragmentShader.replace("#include <opaque_fragment>", `
-            vec2 grain=floor(platePos.xz*vec2(420.,1400.));
-            float fleck=fract(52.982*fract(dot(grain,vec2(.06711,.00584))));
-            outgoingLight*=.94+.12*fleck;
+      E.customProgramCacheKey = () => "bsr-monolith-floor-v9";
+      E.onBeforeCompile = H => {
+        H.uniforms.uFocusPos = focusUniforms.uFocusPos;
+        H.uniforms.uFocusRadius = focusUniforms.uFocusRadius;
+        H.uniforms.uFocusMix = focusUniforms.uFocusMix;
+        H.vertexShader = "varying vec3 pos;\n" + H.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n pos = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+        H.fragmentShader = "varying vec3 pos;\nuniform vec3 uFocusPos;\nuniform float uFocusRadius;\nuniform float uFocusMix;\n" + GLSL_NOISE3_PARS +
+          H.fragmentShader
+            .replace(
+              "#include <normal_fragment_maps>",
+              `#include <normal_fragment_maps>
+              vec3 dSTdx = dFdx(vViewPosition);
+              vec3 dSTdy = dFdy(vViewPosition);
+              float pxW = max(length(dSTdx), length(dSTdy));
+              float nq1 = smoothstep(0.85, 0.24, 14.0 * pxW);
+              float nq2 = smoothstep(0.85, 0.24, 52.0 * pxW);
+              float hEpoxy = bsrValNoise3(vec3(pos.x * 14.0, 0.0, pos.z * 14.0)) * 0.72 * nq1 + bsrValNoise3(vec3(pos.x * 52.0, 1.7, pos.z * 52.0)) * 0.28 * nq2;
+              vec3 R1 = cross(dSTdy, normal);
+              vec3 R2 = cross(normal, dSTdx);
+              float fDet = dot(dSTdx, R1);
+              if (abs(fDet) > 1e-12) {
+                vec3 vGrad = sign(fDet) * (dFdx(hEpoxy) * R1 + dFdy(hEpoxy) * R2);
+                normal = normalize(abs(fDet) * normal - 0.0012 * vGrad);
+              }`
+            )
+            .replace("#include <opaque_fragment>", `
+              vec2 fCell = floor(pos.xz * 180.);
+              float fNoise = fract(52.982 * fract(dot(fCell, vec2(.06711, .00584))));
+              float nqFlr = smoothstep(0.85, 0.24, 180.0 * max(length(dFdx(pos.xz)), length(dFdy(pos.xz))));
+              outgoingLight *= mix(1.0, .991 + .018 * fNoise, nqFlr);
+              vec2 dLvl = max(abs(pos.xz - vec2(-2.75, .90)) - vec2(1.60, .40), 0.);
+              vec2 dLv2 = max(abs(pos.xz - vec2(-2.75, .90)) - vec2(.80, 1.60), 0.);
+              float gLvl = min(length(dLvl), length(dLv2));
+              vec2 dSt  = max(abs(pos.xz - vec2(.42, -5.35)) - vec2(4.88, .86), 0.);
+              vec2 dHmiL = max(abs(pos.xz - vec2(-0.18, -3.95)) - vec2(0.26, 0.20), 0.);
+              vec2 dHmiR = max(abs(pos.xz - vec2( 1.02, -3.95)) - vec2(0.26, 0.20), 0.);
+              float gHmi = min(length(dHmiL), length(dHmiR));
+              vec2 dLft = max(abs(pos.xz - vec2(0., 4.90)) - vec2(1.10, .76), 0.);
+              vec2 dTm  = max(abs(pos.xz - vec2(4.65, 3.35)) - vec2(.88, 1.15), 0.);
+              vec2 dA   = max(abs(pos.xz - vec2(-.48, -.55)) - vec2(.42, 1.24), 0.);
+              vec2 dV   = max(abs(pos.xz - vec2(1.06, -.55)) - vec2(.42, 1.24), 0.);
+              vec2 dM   = max(abs(pos.xz - vec2(2.60, -.55)) - vec2(.44, 1.24), 0.);
+              vec2 dS   = max(abs(pos.xz - vec2(4.14, -.55)) - vec2(.54, 1.54), 0.);
+              float gap = min(min(min(gLvl, length(dSt)), min(length(dLft), length(dTm))),
+                              min(min(length(dA), length(dV)), min(min(length(dM), length(dS)), gHmi)));
+              float g1FootLift = exp(-dot((pos.xz - vec2(-0.86, 4.90)) / vec2(0.22, 0.26), (pos.xz - vec2(-0.86, 4.90)) / vec2(0.22, 0.26)));
+              outgoingLight *= 1.0 - .21 * exp(-gap * 6.2) - .14 * exp(-gap * 30.) - 0.16 * g1FootLift;
+              vec2 edgeDist = vec2(6.50, 8.23) - abs(pos.xz - vec2(0.53, -0.15));
+              float edgeBevel = smoothstep(0.0, 0.22, min(edgeDist.x, edgeDist.y));
+              outgoingLight *= (0.94 + 0.06 * edgeBevel) * (.86 + .14 * exp(-.014 * dot(pos.xz - vec2(.53, -.15), pos.xz - vec2(.53, -.15))));
+              float fDist = length(pos.xz - uFocusPos.xz);
+              outgoingLight *= 1.0 - 0.34 * uFocusMix * smoothstep(uFocusRadius, uFocusRadius * 2.35, fDist);
+              #include <opaque_fragment>`);
+      };
+    } else if (nm === "BSR_CNC_ForcePlate_Top") {
+      // Matte bead-blasted / frosted anti-slip metrology force plate (哑光磨砂测力板: zero mirror glare, 3D isotropic micro-facet sandblast normal)
+      E.color.setRGB(0.232, 0.252, 0.284);
+      E.metalness = 0.27;
+      E.roughness = 0.69;
+      E.envMapIntensity = 0.68;
+      if ("clearcoat" in E) E.clearcoat = 0;
+      E.customProgramCacheKey = () => "bsr-matte-force-plate-v9";
+      E.onBeforeCompile = H => {
+        H.uniforms.uFocusPos = focusUniforms.uFocusPos;
+        H.uniforms.uFocusRadius = focusUniforms.uFocusRadius;
+        H.uniforms.uFocusMix = focusUniforms.uFocusMix;
+        H.vertexShader = "varying vec3 platePos;\nvarying vec3 bsrWPos;\n" + H.vertexShader.replace(
+          "#include <begin_vertex>", "#include <begin_vertex>\n platePos = position;"
+        ).replace(
+          "#include <worldpos_vertex>", "#include <worldpos_vertex>\n bsrWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;"
+        );
+        H.fragmentShader =
+          "varying vec3 platePos;\nvarying vec3 bsrWPos;\nuniform vec3 uFocusPos;\nuniform float uFocusRadius;\nuniform float uFocusMix;\n" +
+          GLSL_NOISE3_PARS +
+          H.fragmentShader
+            .replace(
+              "#include <normal_fragment_maps>",
+              `#include <normal_fragment_maps>
+              vec3 dSTdx = dFdx(vViewPosition);
+              vec3 dSTdy = dFdy(vViewPosition);
+              float pxWorld = max(length(dSTdx), length(dSTdy));
+              float nyq1 = smoothstep(0.85, 0.24, 54.0 * pxWorld);
+              float nyq2 = smoothstep(0.85, 0.24, 132.0 * pxWorld);
+              if (nyq1 > 1e-4) {
+                float hBlast = bsrValNoise3(platePos * 54.0) * 0.68 * nyq1 + bsrValNoise3(platePos * 132.0) * 0.32 * nyq2;
+                vec3 R1 = cross(dSTdy, normal);
+                vec3 R2 = cross(normal, dSTdx);
+                float fDet = dot(dSTdx, R1);
+                if (abs(fDet) > 1e-12) {
+                  vec3 vGrad = sign(fDet) * (dFdx(hBlast) * R1 + dFdy(hBlast) * R2);
+                  normal = normalize(abs(fDet) * normal - 0.00046 * vGrad);
+                }
+              }`
+            )
+            .replace("#include <opaque_fragment>", `
+              float pxPlate = max(length(dFdx(platePos)), length(dFdy(platePos)));
+              float nyqFleck = smoothstep(0.85, 0.24, 240.0 * pxPlate);
+              vec2 grain = floor((platePos.xz + platePos.xy * 0.35) * vec2(240., 240.));
+              float fleck = fract(52.982 * fract(dot(grain, vec2(.06711, .00584))));
+              float g1LvlFoot = exp(-dot((bsrWPos.xz - vec2(-2.75, 0.90)) / vec2(0.24, 0.28), (bsrWPos.xz - vec2(-2.75, 0.90)) / vec2(0.24, 0.28)));
+              outgoingLight *= mix(1.0, 0.986 + 0.028 * fleck, nyqFleck) * (1.0 - 0.14 * g1LvlFoot * step(bsrWPos.y, 0.06));
+              float fDist = length(bsrWPos.xz - uFocusPos.xz);
+              outgoingLight *= 1.0 - 0.31 * uFocusMix * smoothstep(uFocusRadius, uFocusRadius * 2.45, fDist);
+              #include <opaque_fragment>`);
+      };
+    } else if (nm === "BSR_Treadmill_Belt") {
+      // Smooth matte dark charcoal elastomer belt (strip any broken grayscale normalMap, zero moire stipple, clear dual-foot contact AO)
+      E.map = null;
+      E.normalMap = null;
+      E.bumpMap = null;
+      E.roughnessMap = null;
+      E.metalnessMap = null;
+      E.color.setRGB(0.088, 0.095, 0.108);
+      E.metalness = 0.04;
+      E.roughness = 0.70;
+      E.envMapIntensity = 0.82;
+      E.customProgramCacheKey = () => "bsr-treadmill-belt-v8";
+      E.onBeforeCompile = H => {
+        H.uniforms.uFocusPos = focusUniforms.uFocusPos;
+        H.uniforms.uFocusRadius = focusUniforms.uFocusRadius;
+        H.uniforms.uFocusMix = focusUniforms.uFocusMix;
+        H.vertexShader = "varying vec3 bsrWPos;\n" + H.vertexShader.replace(
+          "#include <worldpos_vertex>", "#include <worldpos_vertex>\n bsrWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;"
+        );
+        H.fragmentShader =
+          "varying vec3 bsrWPos;\nuniform vec3 uFocusPos;\nuniform float uFocusRadius;\nuniform float uFocusMix;\n" +
+          H.fragmentShader.replace("#include <opaque_fragment>", `
+            if (bsrWPos.y > 0.25) {
+              float wearTrack = exp(-2.2 * pow((bsrWPos.x - 4.65) / 0.42, 2.0));
+              outgoingLight *= 0.97 + 0.06 * wearTrack;
+              vec2 dfL = (bsrWPos.xz - vec2(4.56, 3.36)) / vec2(0.088, 0.165);
+              vec2 dfR = (bsrWPos.xz - vec2(4.74, 3.36)) / vec2(0.088, 0.165);
+              float aoFoot = 0.52 * exp(-dot(dfL, dfL)) + 0.52 * exp(-dot(dfR, dfR));
+              outgoingLight *= clamp(1.0 - aoFoot, 0.36, 1.0);
+            }
+            float fDist = length(bsrWPos.xz - uFocusPos.xz);
+            outgoingLight *= 1.0 - 0.30 * uFocusMix * smoothstep(uFocusRadius, uFocusRadius * 2.45, fDist);
             #include <opaque_fragment>`);
-        };
-      }
-      if (E.name === "Nickel" || E.name === "Joint") E.color.setScalar(0.021);
-      if (E.name === "IR elements") {
-        E.color.setHex(16728096);
-        E.emissive.setRGB(2, 0.042, 0.006);
-      }
-      if (E.name === "Seamless stone") {
-        E.color.setRGB(0.41, 0.452, 0.51);
-        E.metalness = 0.04;
-        E.roughness = 0.52;
-        E.onBeforeCompile = H => {
-          H.vertexShader = `varying vec3 pos;\n` + H.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\n pos=position;`);
-          H.fragmentShader = `varying vec3 pos;\n` + H.fragmentShader.replace("#include <opaque_fragment>", `
-            vec2 zone=abs(pos.xz-vec2(-2.75,.9));
-            vec2 a=abs(pos.xz-vec2(.1,-5.35))-vec2(5.68,.68);
-            vec2 b=abs(pos.xz-vec2(.0,4.9))-vec2(1.11,.76);
-            vec2 c=abs(pos.xz-vec2(4.65,3.515))-vec2(.50,1.075);
-            float gap=min(length(max(a,0.)),min(length(max(b,0.)),length(max(c,0.))));
-            outgoingLight*=1.-.32*exp(-gap*5.)-.16*exp(-gap*33.);
-            outgoingLight*=.65+.22*exp(-.066*dot(zone,zone))+.14*exp(-.035*dot(pos.xz,pos.xz));
+      };
+    } else if (nm === "TM_Braided_SafetyCord") {
+      // Tactical braided anti-fall safety cord with clear form contrast & procedural woven relief
+      E.color.setRGB(0.295, 0.256, 0.216);
+      E.metalness = 0.04;
+      E.roughness = 0.74;
+      E.envMapIntensity = 0.72;
+      E.customProgramCacheKey = () => "bsr-braided-cord-v7";
+      E.onBeforeCompile = H => {
+        H.uniforms.uFocusPos = focusUniforms.uFocusPos;
+        H.uniforms.uFocusRadius = focusUniforms.uFocusRadius;
+        H.uniforms.uFocusMix = focusUniforms.uFocusMix;
+        H.vertexShader = "varying vec3 bsrWPos;\n" + H.vertexShader.replace(
+          "#include <worldpos_vertex>", "#include <worldpos_vertex>\n bsrWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;"
+        );
+        H.fragmentShader =
+          "varying vec3 bsrWPos;\nuniform vec3 uFocusPos;\nuniform float uFocusRadius;\nuniform float uFocusMix;\n" +
+          H.fragmentShader.replace("#include <opaque_fragment>", `
+            float w1 = sin((bsrWPos.x + bsrWPos.y) * 460.0);
+            float w2 = sin((bsrWPos.z - bsrWPos.y) * 460.0);
+            outgoingLight *= 0.88 + 0.22 * (0.5 + 0.5 * w1 * w2);
+            float fDist = length(bsrWPos.xz - uFocusPos.xz);
+            outgoingLight *= 1.0 - 0.30 * uFocusMix * smoothstep(uFocusRadius, uFocusRadius * 2.45, fDist);
             #include <opaque_fragment>`);
-        };
+      };
+    } else if (nm === "BSR_Lift_Engraved_Logo") {
+      E.transparent = !0;
+      E.depthWrite = !1;
+      E.polygonOffset = !0;
+      E.polygonOffsetFactor = -2;
+      E.polygonOffsetUnits = -4;
+      E.normalScale = new Ve(2.8, 2.8);
+      E.roughness = 0.34;
+      E.envMapIntensity = 1.08;
+      injectStudioPBR(E, [100.0, 0.0, 0.0, 0.0]);
+    } else if (nm === "G1_HeadGlow_CyanLED" || /HeadGlow/.test(nm)) {
+      // Explicit emissiveIntensity=1.0 prevents 13.5x KHR_materials_emissive_strength blowout to white under ACES Filmic
+      E.color.setRGB(0.01, 0.20, 0.36);
+      E.emissive.setRGB(0.012, 0.96, 2.45);
+      E.emissiveIntensity = 1.0;
+      if ("clearcoat" in E) E.clearcoat = 0;
+      E.roughness = 0.16;
+      E.metalness = 0.0;
+      E.side = 2;
+      E.polygonOffset = !0;
+      E.polygonOffsetFactor = -2;
+      E.polygonOffsetUnits = -3;
+    } else if (nm === "BSR_Mocap_IR_Ring") {
+      E.emissive.setRGB(1.8, 0.05, 0.01);
+      E.emissiveIntensity = 1.0;
+    } else if (nm === "TM_LoadCell_StatusGreen") {
+      E.emissive.setRGB(0.15, 1.65, 0.68);
+      E.emissiveIntensity = 1.0;
+    } else if (nm === "BSR_HMI_Screen" || nm === "TM_LoadCell_OLED") {
+      E.emissive.setRGB(1.05, 1.05, 1.05);
+      E.emissiveIntensity = 1.0;
+    } else {
+      let surfCfg = [60.0, 0.0, 0.16, 0.05];
+      if (nm === "G1_Shell_SatinWhite") {
+        // Silky pearl-ceramic Unitree G1 satin shell (zero speckle bump) with crisp clearcoat & grazing silhouette contour
+        E.color.setRGB(0.815, 0.828, 0.852);
+        E.metalness = 0.08;
+        E.roughness = 0.23;
+        E.envMapIntensity = 1.24;
+        if ("clearcoat" in E) { E.clearcoat = 0.36; E.clearcoatRoughness = 0.20; }
+        surfCfg = [120.0, 0.0, 0.14, 0.19];
+      } else if (nm === "G1_Visor_OpticalBlack") {
+        E.color.setRGB(0.008, 0.011, 0.018);
+        E.metalness = 0.16;
+        E.roughness = 0.05;
+        E.envMapIntensity = 1.55;
+        if ("clearcoat" in E) { E.clearcoat = 1.0; E.clearcoatRoughness = 0.025; }
+        E.side = 2;
+        surfCfg = [120.0, 0.0, 0.05, 0.0];
+      } else if (nm === "G1_Motor_MachinedAlu") {
+        // Precision CNC space-grey anodized actuator drums (clean machined satin, zero speckle)
+        E.color.setRGB(0.39, 0.415, 0.455);
+        E.metalness = 0.62;
+        E.roughness = 0.29;
+        E.envMapIntensity = 1.18;
+        if ("clearcoat" in E) { E.clearcoat = 0.14; E.clearcoatRoughness = 0.24; }
+        surfCfg = [90.0, 0.0, 0.15, 0.08];
+      } else if (nm === "G1_Sole_GripRubber") {
+        E.color.setRGB(0.115, 0.125, 0.145);
+        E.metalness = 0.06;
+        E.roughness = 0.56;
+        E.envMapIntensity = 0.85;
+        surfCfg = [85.0, 0.00028, 0.24, 0.04];
+      } else if (nm === "G1_Pelvis_DarkAnodized" || nm === "G1_Dark_BeadBlasted") {
+        E.color.setRGB(0.118, 0.128, 0.148);
+        E.metalness = 0.54;
+        E.roughness = 0.36;
+        E.envMapIntensity = 1.08;
+        if ("clearcoat" in E) { E.clearcoat = 0.14; E.clearcoatRoughness = 0.26; }
+        surfCfg = [82.0, 0.00024, 0.17, 0.06];
+      } else if (/Brushed_Alu|BrushedAlu/.test(nm)) {
+        // Razor-clean satin CNC billet aluminum (spreader yoke, HMI pedestal legs, linear rails, slab/plinth bezels)
+        E.color.setRGB(0.65, 0.685, 0.735);
+        E.metalness = 0.58;
+        E.roughness = 0.28;
+        E.envMapIntensity = 1.16;
+        if ("clearcoat" in E) { E.clearcoat = 0.12; E.clearcoatRoughness = 0.22; }
+        surfCfg = [90.0, 0.0, 0.16, 0.07];
+      } else if (/Machined_Steel|Structural_Steel/.test(nm)) {
+        E.color.setRGB(0.45, 0.485, 0.54);
+        E.metalness = 0.60;
+        E.roughness = 0.31;
+        E.envMapIntensity = 1.12;
+        surfCfg = [90.0, 0.0, 0.18, 0.06];
+      } else if (nm === "TM_Portal_Gantry" || nm === "TM_Heavy_Chassis" || nm === "BSR_Anodized_DarkFrame" || nm === "BSR_Shell_Graphite") {
+        // Textured dark titanium-graphite industrial steel with subtle Nyquist-filtered powder-coat sheen & ground AO
+        E.color.setRGB(0.135, 0.152, 0.184);
+        E.metalness = 0.54;
+        E.roughness = 0.36;
+        E.envMapIntensity = 1.14;
+        if ("clearcoat" in E) { E.clearcoat = 0.18; E.clearcoatRoughness = 0.28; }
+        surfCfg = [56.0, 0.00036, 0.21, 0.05];
+      } else if (nm === "TM_DarkTitanium_Shackle" || nm === "TM_Braided_SteelWireRope") {
+        E.color.setRGB(0.24, 0.265, 0.305);
+        E.metalness = 0.62;
+        E.roughness = 0.32;
+        E.envMapIntensity = 1.15;
+        surfCfg = [90.0, 0.0, 0.12, 0.06];
+      } else if (nm === "TM_6D_PiezoSensor_Blue") {
+        E.color.setRGB(0.048, 0.195, 0.42);
+        E.metalness = 0.56;
+        E.roughness = 0.28;
+        E.envMapIntensity = 1.18;
+        if ("clearcoat" in E) { E.clearcoat = 0.24; E.clearcoatRoughness = 0.22; }
+        surfCfg = [90.0, 0.0, 0.10, 0.06];
+      } else if (nm === "BSR_Control_Pedestal") {
+        E.color.setRGB(0.76, 0.78, 0.81);
+        E.metalness = 0.12;
+        E.roughness = 0.28;
+        E.envMapIntensity = 1.08;
+        if ("clearcoat" in E) { E.clearcoat = 0.28; E.clearcoatRoughness = 0.22; }
+        surfCfg = [80.0, 0.0, 0.18, 0.08];
+      } else if (nm === "BSR_Industrial_BluePaint" || nm === "BSR_BasePlate_BlueSteel") {
+        // Electrostatic satin powder-coated BSR Prussian-cobalt steel with Nyquist-bandlimited sub-mm orange-peel
+        E.color.setRGB(0.036, 0.114, 0.258);
+        E.metalness = 0.28;
+        E.roughness = 0.38;
+        E.envMapIntensity = 1.04;
+        if ("clearcoat" in E) { E.clearcoat = 0.24; E.clearcoatRoughness = 0.30; }
+        surfCfg = [50.0, 0.00040, 0.20, 0.06];
+      } else if (nm === "BSR_Safety_MeshGuard") {
+        E.color.setRGB(0.052, 0.142, 0.305);
+        E.metalness = 0.48;
+        E.roughness = 0.34;
+        E.envMapIntensity = 1.08;
+        surfCfg = [80.0, 0.0, 0.15, 0.04];
+      } else if (nm === "BSR_Truss_V06Steel") {
+        E.color.setRGB(0.58, 0.615, 0.665);
+        E.metalness = 0.62;
+        E.roughness = 0.27;
+        E.envMapIntensity = 1.15;
+      } else {
+        E.metalness = Math.min(E.metalness, 0.56);
+        E.envMapIntensity = 1.04;
+      }
+      if (!x) {
+        injectStudioPBR(E, surfCfg);
       }
     }
+
+    let C = new Xe(merged, E);
+    if (nm === "BSR_Lift_Engraved_Logo") C.renderOrder = 2;
     if (x) {
       Oc.push(C);
       C.material.transparent = !0;
       C.material.forceSinglePass = !0;
     }
-    C.castShadow = !x && y.name !== "Seamless stone" && y.name !== "Joint";
+    C.castShadow = !noCast;
     C.receiveShadow = !0;
     ai.add(C);
   }
 
-  // Add CNC-engraved recessed PBR logo onto LiftTop (non-fatal if SVG decode fails)
-  try {
-    let engravedLogo = await buildEngravedLiftLogo(yt);
-    ai.add(engravedLogo);
-  } catch (logoErr) {
-    console.warn("Engraved lift logo skipped:", logoErr);
-  }
-
-  // Camera tracking indicator points
   let d = new Ct;
   d.setAttribute("position", new Ft(o, 3));
   let p = new ls(d, new dn({
@@ -8182,39 +8458,120 @@ async function Iu() {
   p.renderOrder = 5;
   ai.add(p);
 
-  // Clean Apple Studio Light Rig
-  let g = new os(yt), _ = new mo;
-  ai.environment = g.fromScene(_, 0.04).texture;
-  g.dispose(); _.dispose();
+  ai.environment = buildStudioPMREM(yt);
 
-  let m = new Ti(16775663, 2.75);
-  m.position.set(-6, 13, -4);
+  let m = new Ti(0xfff7ec, 2.85);
+  m.position.set(-6.80, 12.8, -5.00);
+  m.target.position.set(0.53, 0, -0.15);
+  m.target.updateMatrixWorld();
   m.castShadow = !0;
-  Object.assign(m.shadow.camera, { left: -12, right: 12, bottom: -12, top: 12, near: 0.5, far: 36 });
+  Object.assign(m.shadow.camera, { left: -9.4, right: 9.4, bottom: -9.8, top: 9.8, near: 0.5, far: 34 });
   m.shadow.camera.updateProjectionMatrix();
-  m.shadow.mapSize.set(2048, 2048);
-  m.shadow.normalBias = 0.006;
-  m.shadow.bias = -12e-5;
+  m.shadow.mapSize.set(Sn ? 1024 : 4096, Sn ? 1024 : 4096);
+  m.shadow.radius = 2.1;
+  m.shadow.normalBias = 0.0045;
+  m.shadow.bias = -9e-5;
+  ai.add(m, m.target);
 
-  let f = new Ti(14543871, 0.92);
-  f.position.set(4, 4.5, 9);
-  ai.add(m, f, new io(16448767, 14804198, 0.68));
+  // Sculpted two-layer architectural foundation drop-shadow (tight ambient contact core + soft studio penumbra)
+  let dropPlane = new Xe(new Fs(17.6, 21.0), new dn({
+    transparent: !0,
+    depthWrite: !1,
+    vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+    fragmentShader: "varying vec2 vUv;void main(){vec2 d=max(abs(vUv-0.5)-vec2(0.368,0.390),0.);float r2=dot(d,d);float a=0.14*exp(-r2*340.0)+0.09*exp(-r2*78.0);gl_FragColor=vec4(0.035,0.055,0.095,a);}"
+  }));
+  dropPlane.rotation.x = -Math.PI * 0.5;
+  dropPlane.position.set(0.53, -0.165, -0.15);
+  dropPlane.renderOrder = -1;
+  ai.add(dropPlane);
+
+  let f = new Ti(0xcce0ff, 0.64);
+  f.position.set(6.8, 5.2, 9.5);
+  let rimDir = new Ti(0xffebd6, 0.78);
+  rimDir.position.set(3.2, 6.8, -11.5);
+  let hemi = new io(0xf0f5ff, 0x7d8798, 0.50);
+  let fSpot = new so(0xfff8ef, 0, 22, 0.62, 0.82, 1.2);
+  fSpot.position.set(-2.6, 6.2, 3.0);
+  let fRim = new us(0xd8e8ff, 0, 14, 1.4);
+  fRim.position.set(0, 2.5, -2.5);
+  ai.add(f, rimDir, hemi, fSpot, fSpot.target, fRim);
+
+  rigKeyLight = m;
+  rigFillLight = f;
+  rigRimLight = rimDir;
+  rigHemiLight = hemi;
+  rigFocusSpot = fSpot;
+  rigFocusRim = fRim;
 
   yt.shadowMap.enabled = !0;
   yt.shadowMap.type = Ja;
   yt.shadowMap.autoUpdate = !1;
   yt.shadowMap.needsUpdate = !0;
   yt.toneMapping = $a;
-  yt.toneMappingExposure = 0.89;
+  yt.toneMappingExposure = 0.97;
 
   wu.forEach((y, x) => {
-    let T = [[2.85, 0.7, 3.35], [4.4, 2.25, 1.4], [3.8, 2.4, 1.4], null, null, null, null, [1.35, 2.1, 2.35], [2.24, 1.05, 1.56]][x]
-      || (x === 6 ? [1, 0.14, 3] : [0.8, 0.15, 2.4]);
+    let T = [[3.25, 0.75, 3.25], [3.6, 2.35, 1.4], [3.6, 2.35, 1.4], null, null, null, null, [1.82, 2.65, 2.38], [2.24, 1.05, 1.56]][x]
+      || (x === 6 ? [1.05, 0.25, 3.05] : [0.85, 0.25, 2.45]);
     Ru.push(new Ht().setFromCenterAndSize(new L(...Qs[x][2]), new L(...T)));
   });
 
+  // Deterministic 14-shot WebGL capture hook used by sync_to_web_lrdt.py to keep ALL site 3D WebP assets 100% synced!
+  // mode 0: room.webp (1500x1200 alpha) | 1..9: zones/*.webp | 10: testbed_overview | 11: shot_2 | 12: shot_0 (mocap) | 13: about
+  window.__bsrCaptureView = mode => {
+    St = null;
+    curParallaxYaw = 0;
+    curParallaxPitch = 0;
+    lastShadowKey = "";
+    window.__bsrForceTruss = !1;
+    if (!mode || mode === 0) {
+      _s = 1;
+      lt = 1500; Lt = 1200; Bc = 1.25; Ri = 1500; vo = 0.5; yo = 0.5;
+      yt.setPixelRatio(1);
+      yt.setSize(1500, 1200, !1);
+      Zt = zt = [0.45, 1.22, -0.15, -0.56, 0.745, 34.0, 39.5, 0.5, 0.5];
+      focusMix = 0;
+    } else if (mode >= 1 && mode <= 9) {
+      let q = Qs[mode - 1];
+      _s = mode + 1;
+      lt = 1600; Lt = 1000; Bc = 1.6; Ri = 1420; vo = 0.5; yo = 0.5;
+      yt.setPixelRatio(1);
+      yt.setSize(1600, 1000, !1);
+      let span = Math.max(q[5] * 1.6 * 0.94, q[5] * 1.56);
+      Zt = zt = [...q[2], q[3], q[4], span, span * 0.98, 0.5, 0.5];
+      focusMix = 1;
+      focusPosCur.set(q[2][0], q[2][1] * 0.25, q[2][2]);
+      focusRadiusCur = ZONE_FOCUS_RADII[mode - 1];
+    } else {
+      _s = 1;
+      lt = 1600; Lt = 1000; Bc = 1.6; Ri = 1420; vo = 0.5; yo = 0.5;
+      yt.setPixelRatio(1);
+      yt.setSize(1600, 1000, !1);
+      focusMix = 0;
+      if (mode === 10) {
+        Zt = zt = [0.45, 1.22, -0.15, -0.56, 0.745, 25.8, 28.5, 0.5, 0.5];
+      } else if (mode === 11) {
+        Zt = zt = [1.45, 0.36, -0.45, -0.56, 0.62, 10.6, 11.2, 0.5, 0.5];
+      } else if (mode === 12) {
+        window.__bsrForceTruss = !0;
+        Zt = zt = [-2.25, 1.72, 0.90, 0.56, 0.25, 13.4, 13.8, 0.5, 0.5];
+      } else {
+        Zt = zt = [0.35, 1.28, -0.20, 0.52, 0.71, 29.2, 32.5, 0.5, 0.5];
+      }
+    }
+    L0(performance.now());
+    L0(performance.now() + 20);
+    let dataUrl = yt.domElement.toDataURL("image/png");
+    window.__bsrForceTruss = !1;
+    return dataUrl;
+  };
+
   sn.append(yt.domElement);
   fn = !0;
+  kt.classList.remove("poster-zone");
+  if (E0 && E0.dataset.overviewSrc && E0.getAttribute("src") !== E0.dataset.overviewSrc) {
+    E0.setAttribute("src", E0.dataset.overviewSrc);
+  }
   Fc();
   P0();
 
@@ -8269,23 +8626,23 @@ var xs = 1,
     I0_EN = ["Level", "Slope", "Stairs", "A-Frame", "V-Channel", "M-Wave", "Stepped", "Treadmill", "Lift"],
     QS_EN = [
       ["Level Ground", "Basic Locomotion", "40-plate cross force array synchronized with whole-body mocap to quantify straight gait, turning, and symmetry.", [["Force Array", "40 plates · 400 × 400 mm"], ["Sampling", "1,000 Hz 6D GRF"]]],
-      ["Adjustable Slope", "Terrain Adaptation", "3,000 × 2,000 mm incline deck with 0°–30° continuous tilt and a centered 2×6 6D force plate array.", [["Tilt Range", "0°–30° (≤0.2°)"], ["Force Array", "12 plates · 500 × 500 mm"], ["Static Load", "500 kg"]]],
-      ["Adjustable Stairs", "Terrain Adaptation", "9 active steps + top landing with 80–200 mm continuous riser adjustment and 18 integrated 6D force plates.", [["Riser Height", "80–200 mm (≤1 mm)"], ["Force Array", "18 plates · 400 × 400 mm"], ["Static Load", "500 kg"]]],
-      ["A-Frame Terrain", "Terrain Adaptation", "2×6 modular force array elevates symmetrically into a transverse ridge, auto-switching between A and V profiles.", [["Cross Tilt", "-15° to +15° (≤0.2°)"], ["Plate Size", "500 × 500 mm"], ["Static Load", "500 kg"]]],
-      ["V-Channel Terrain", "Terrain Adaptation", "Side-elevated transverse valley with one-click A/V switching to measure lateral GRF and dual-leg coordination.", [["Cross Tilt", "-15° to +15° (A/V)"], ["Plate Size", "500 × 500 mm"], ["Static Load", "500 kg"]]],
-      ["M-Wave Terrain", "Terrain Adaptation", "6 longitudinal segments tilt alternately into a 3-peak wave deck to evaluate pitch control and footholds.", [["Pitch Tilt", "-15° to +15° (≤0.2°)"], ["Segments", "6-stage 2×6 array"], ["Static Load", "500 kg"]]],
-      ["Stepped Terrain", "Terrain Adaptation", "One-click switch from M-wave to staggered horizontal steps with ≥88 mm independent lift stroke per segment.", [["Lift Stroke", "≥ 88 mm (≤1 mm)"], ["Plate Size", "500 × 500 mm"], ["Static Load", "500 kg"]]],
+      ["Adjustable Slope", "Terrain Adaptation", "3,000 × 1,000 mm incline deck (transition landing ≥ 1,000 mm) with 0°–30° continuous tilt and full-deck 2×6 6D force plate array.", [["Tilt Range", "0°–30° (≤0.2°)"], ["Force Array", "12 plates · 500 × 500 mm"], ["Load Capacity", "500 kg"]]],
+      ["Adjustable Stairs", "Terrain Adaptation", "10 uniform-riser actuated steps with 80–200 mm continuous height adjustment and 20 integrated 6D force plates.", [["Riser Height", "80–200 mm (≤1 mm)"], ["Force Array", "20 plates · 400 × 400 mm"], ["Load Capacity", "500 kg"]]],
+      ["A-Frame Terrain", "Terrain Adaptation", "2×6 modular force array elevates symmetrically into a transverse ridge, auto-switching between A and V profiles.", [["Cross Tilt", "-15° to +15° (≤0.2°)"], ["Plate Size", "500 × 500 mm"], ["Load Capacity", "500 kg"]]],
+      ["V-Channel Terrain", "Terrain Adaptation", "Side-elevated transverse valley with one-click A/V switching to measure lateral GRF and dual-leg coordination.", [["Cross Tilt", "-15° to +15° (A/V)"], ["Plate Size", "500 × 500 mm"], ["Load Capacity", "500 kg"]]],
+      ["M-Wave Terrain", "Terrain Adaptation", "6 longitudinal segments tilt alternately into a 3-peak wave deck to evaluate pitch control and footholds.", [["Pitch Tilt", "-15° to +15° (≤0.2°)"], ["Segments", "6-stage 2×6 array"], ["Load Capacity", "500 kg"]]],
+      ["Stepped Terrain", "Terrain Adaptation", "One-click switch from M-wave to staggered horizontal steps with ≥88 mm independent lift stroke per segment.", [["Lift Stroke", "≥ 88 mm (≤1 mm)"], ["Plate Size", "500 × 500 mm"], ["Load Capacity", "500 kg"]]],
       ["Force Treadmill", "Endurance & Energy", "Continuous high-frequency walking and running force capture for Cost of Transport (CoT), endurance, and drift.", [["Capture", "Continuous 6D GRF"], ["Metrics", "CoT · Range · Drift"]]],
       ["Lift Platform", "Recovery & Safety", "Dual-servo scissor lift with precise elevation control for step-up climbing, CoM shift, and drop recovery.", [["Actuation", "Dual servo cylinders"], ["Safety", "Limit stops · Pneumatic lock"]]]
     ],
     QS_ZH_SPECS = [
       [["测力阵列", "40 块 · 400 × 400 mm"], ["采样频率", "1,000 Hz 六维力"]],
-      [["坡角范围", "0°–30°（≤0.2°）"], ["测力阵列", "12 块 · 500 × 500 mm"], ["静载能力", "500 kg"]],
-      [["踏步高度", "80–200 mm（≤1 mm）"], ["测力阵列", "18 块 · 400 × 400 mm"], ["静载能力", "500 kg"]],
-      [["横向倾角", "-15°–+15°（≤0.2°）"], ["测力板尺寸", "500 × 500 mm"], ["静载能力", "500 kg"]],
-      [["横向倾角", "-15°–+15°（A/V 切换）"], ["测力板尺寸", "500 × 500 mm"], ["静载能力", "500 kg"]],
-      [["纵向倾角", "-15°–+15°（≤0.2°）"], ["分段结构", "6 段 2×6 阵列"], ["静载能力", "500 kg"]],
-      [["升降行程", "≥ 88 mm（≤1 mm）"], ["测力板尺寸", "500 × 500 mm"], ["静载能力", "500 kg"]],
+      [["坡角范围", "0°–30°（≤0.2°）"], ["测力阵列", "12 块 · 500 × 500 mm"], ["承载能力", "可承载 500 kg"]],
+      [["踏步高度", "80–200 mm（≤1 mm）"], ["测力阵列", "20 块 · 400 × 400 mm"], ["承载能力", "可承载 500 kg"]],
+      [["横向倾角", "-15°–+15°（≤0.2°）"], ["测力板尺寸", "500 × 500 mm"], ["承载能力", "可承载 500 kg"]],
+      [["横向倾角", "-15°–+15°（A/V 切换）"], ["测力板尺寸", "500 × 500 mm"], ["承载能力", "可承载 500 kg"]],
+      [["纵向倾角", "-15°–+15°（≤0.2°）"], ["分段结构", "6 段 2×6 阵列"], ["承载能力", "可承载 500 kg"]],
+      [["升降行程", "≥ 88 mm（≤1 mm）"], ["测力板尺寸", "500 × 500 mm"], ["承载能力", "可承载 500 kg"]],
       [["采集模式", "连续走跑六维测力"], ["核心评估", "CoT · 续航 · 漂移"]],
       [["驱动方式", "双伺服电动缸"], ["安全机制", "上下限位 · 气动机械锁"]]
     ],
@@ -8349,7 +8706,7 @@ function renderDetailContent(i) {
   ge("#detailTitle").textContent = isEn ? en[0] : n[0];
   let img = ge("#detailImg");
   if (img) {
-    img.src = ZONE_IMGS[idx] || "assets/zones/level.webp";
+    img.src = ZONE_IMGS[idx] || "assets/zones/level.webp?v=fae710fc";
     img.alt = (isEn ? en[0] : n[0]) + (isEn ? " lab photo" : "实景图");
   }
   ge("#detailDesc").textContent = isEn ? en[2] : n[7];
@@ -8361,11 +8718,11 @@ function renderDetailContent(i) {
   let cta = ge("#detailCta");
   let ctaText = ge("#detailCtaText");
   if (i === 2) {
-    cta.setAttribute("href", "#live-replay");
+    cta.setAttribute("href", "pipeline.html#live-replay-sec");
     cta.dataset.evalIdx = "";
     ctaText.textContent = isEn ? "Explore live replay" : "查看动捕与测力回放";
   } else {
-    cta.setAttribute("href", "#evaluation");
+    cta.setAttribute("href", "evaluation.html#evaluation");
     cta.dataset.evalIdx = String(n[9]);
     ctaText.textContent = isEn ? `View ${en[1]} metrics` : "查看「" + n[6] + "」评价指标";
   }
@@ -8478,6 +8835,18 @@ function Ci(i, fromBack = !1) {
   });
   bt(".anchor").forEach((_, idx) => qc(idx, !1));
   moveDockPill();
+
+  // Instant visual stage response even if clicked before 3D WebGL finishes booting (!fn)
+  if (!fn && E0) {
+    if (!E0.dataset.overviewSrc) E0.dataset.overviewSrc = E0.getAttribute("src") || "";
+    if (i > 1) {
+      bn.classList.add("poster-zone");
+      E0.setAttribute("src", ZONE_IMGS[i - 2] || E0.dataset.overviewSrc);
+    } else {
+      bn.classList.remove("poster-zone");
+      E0.setAttribute("src", E0.dataset.overviewSrc);
+    }
+  }
 
   wo(i, fromBack);
 

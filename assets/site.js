@@ -475,6 +475,11 @@
     $$("[data-ph-zh][data-ph-en]").forEach(el => {
       el.placeholder = isEn ? el.dataset.phEn : el.dataset.phZh;
     });
+    $$("[data-aria-zh][data-aria-en]").forEach(el => {
+      const lbl = isEn ? el.dataset.ariaEn : el.dataset.ariaZh;
+      el.setAttribute("aria-label", lbl);
+      el.setAttribute("title", lbl);
+    });
     $$(".lang-pill button").forEach(b => b.classList.toggle("active", b.dataset.lang === (isEn ? "en" : "zh")));
     replayIfr?.contentWindow?.postMessage({ type: "bsr-set-lang", lang: isEn ? "en" : "zh" }, "*");
     window.__bsrSetLabLang?.(isEn ? "en" : "zh");
@@ -683,5 +688,59 @@
     addEventListener("scroll", request, { passive: true });
     addEventListener("resize", request);
     frame();
+  })();
+
+  /* ---------- 12. Zero-Friction Copy Helper for Repo Tree ---------- */
+  (function initPipelineUI() {
+    const copyBtn = $("#copyRepoTree");
+    const treeCode = $("#repoTreeCode");
+    if (copyBtn && treeCode) {
+      copyBtn.addEventListener("click", () => {
+        const text = treeCode.textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(document.documentElement.lang === "en" ? "Repository tree copied" : "已复制仓库目录结构");
+          }).catch(() => {});
+        }
+      });
+    }
+  })();
+
+  /* ---------- 13. Back-to-Top Floating Button w/ Progress Ring & Footer Clearance ---------- */
+  (function initBackToTop() {
+    const btn = $("#backToTop");
+    const prog = $("#bttProgress");
+    const footer = $(".site-footer");
+    const labEl = $("#lab");
+    if (!btn) return;
+    const CIRC = 2 * Math.PI * 20;
+    if (prog) {
+      prog.style.strokeDasharray = `${CIRC.toFixed(2)}`;
+      prog.style.strokeDashoffset = `${CIRC.toFixed(2)}`;
+    }
+    let ticking = false;
+    function updateBtt() {
+      ticking = false;
+      const sy = window.scrollY || 0;
+      const vh = window.innerHeight || 900;
+      const docH = Math.max(1, document.documentElement.scrollHeight - vh);
+      const ratio = Math.max(0, Math.min(1, sy / docH));
+      if (prog) prog.style.strokeDashoffset = (CIRC * (1 - ratio)).toFixed(2);
+      const minScroll = labEl ? Math.max(420, labEl.offsetHeight * 0.78) : 420;
+      const show = sy >= minScroll;
+      btn.classList.toggle("is-visible", show);
+      if (footer) {
+        const fr = footer.getBoundingClientRect();
+        const overlap = Math.max(0, vh - fr.bottom + 54);
+        btn.style.setProperty("--btt-lift", overlap > 0 ? `${Math.round(overlap)}px` : "0px");
+      }
+    }
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+    });
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateBtt); } };
+    addEventListener("scroll", req, { passive: true });
+    addEventListener("resize", req);
+    updateBtt();
   })();
 })();

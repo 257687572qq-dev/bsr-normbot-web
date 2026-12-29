@@ -1,0 +1,10 @@
+_media/
+bsr-robotics-site-v2/
+node_modules/
+__pycache__/
+*.zip
+*.7z
+*.blend1
+~$*
+.DS_Store
+Thumbs.db

@@ -7,9 +7,11 @@
   <link rel="icon" type="image/png" href="assets/bsr-favicon.png">
   <link rel="apple-touch-icon" href="assets/bsr-favicon.png">
   <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/tokens.css?v=4a0898a6">
-  <link rel="stylesheet" href="assets/site.css?v=e153a16f">
-  <link rel="stylesheet" href="assets/hero3d.css?v=4a762d12">
+  <link rel="preload" href="assets/room.webp?v=f6f2e83a" as="image" type="image/webp">
+  <link rel="preload" href="assets/lab_model.glb?v=473bce6a" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/tokens.css?v=6e581697">
+  <link rel="stylesheet" href="assets/site.css?v=48b31ebd">
+  <link rel="stylesheet" href="assets/hero3d.css?v=3a2ea2a2">
 </head>
 <body class="overview" data-title-zh="佰赛睿" data-title-en="BSR">
   
@@ -21,7 +23,7 @@
 
     <nav class="nav-primary" aria-label="主导航">
       <div class="nav-item" data-mega="lrdt">
-        <a class="nav-trigger current" aria-current="page" href="index.html#lab">LRDT</a>
+        <a class="nav-trigger current" aria-current="page" href="index.html">LRDT</a>
       </div>
       <div class="nav-item" data-mega="nmds">
         <a class="nav-trigger" href="nmds.html">NMDS</a>
@@ -49,49 +51,34 @@
     <div class="mega-layout">
       <div class="mega-intro">
         <strong>LRDT</strong>
-        <p data-zh="“运动能力”物理 AI 真值数据与性能评测平台。" data-en="The locomotion platform for Physical AI ground truth and performance evaluation.">“运动能力”物理 AI 真值数据与性能评测平台。</p>
+        <p data-zh="Locomotion Robot Data &amp; Testing Platform<br>面向运动能力的物理 AI 真值数据与评测基础设施" data-en="Locomotion Robot Data &amp; Testing Platform<br>Physical AI ground-truth data &amp; evaluation infrastructure for embodied locomotion" data-html="1">Locomotion Robot Data &amp; Testing Platform<br>面向运动能力的物理 AI 真值数据与评测基础设施</p>
         <a class="text-link" href="index.html#lrdt-pillars"><span data-zh="了解 LRDT" data-en="Explore LRDT">了解 LRDT</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
       <div class="mega-cols">
         <div>
           <div class="mega-col-title" data-zh="实验底座" data-en="Testbed">实验底座</div>
           <a class="mega-link" href="index.html#lab" data-zh="3D 实验室导览" data-en="3D lab tour">3D 实验室导览</a>
-          <a class="mega-link" href="testbed.html" data-zh="9 大可调物理地形" data-en="9 reconfigurable terrains">9 大可调物理地形</a>
+          <a class="mega-link" href="testbed.html" data-zh="丰富的可调参实验场景" data-en="Reconfigurable test scenarios">丰富的可调参实验场景</a>
         </div>
         <div>
           <div class="mega-col-title" data-zh="数据管线" data-en="Data pipeline">数据管线</div>
-          <a class="mega-link" href="index.html#live-replay" data-zh="同步数据回放" data-en="Live sync replay">同步数据回放</a>
-          <a class="mega-link" href="pipeline.html" data-zh="管线与质量体系" data-en="Pipeline &amp; QA">管线与质量体系</a>
+          <a class="mega-link" href="pipeline.html" data-zh="七阶段流程与质量门控" data-en="7-stage workflow &amp; quality">七阶段流程与质量门控</a>
+          <a class="mega-link" href="pipeline.html#live-replay-sec" data-zh="同步数据回放" data-en="Live sync replay">同步数据回放</a>
         </div>
         <div>
-          <div class="mega-col-title" data-zh="评测体系" data-en="Evaluation">评测体系</div>
-          <a class="mega-link" href="index.html#evaluation" data-zh="141 项定量指标" data-en="141 metrics">141 项定量指标</a>
-          <a class="mega-link" href="evaluation.html" data-zh="行业规范与分析模板" data-en="Standards &amp; templates">行业规范与分析模板</a>
-        </div>
-        <div>
-          <div class="mega-col-title" data-zh="更多" data-en="More">更多</div>
-          <a class="mega-link" href="index.html#services" data-zh="数据与评测服务" data-en="Services">数据与评测服务</a>
-          <a class="mega-link" href="index.html#about" data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</a>
-          <a class="mega-link" href="#contact" data-zh="联系我们" data-en="Contact">联系我们</a>
+          <div class="mega-col-title" data-zh="评价体系" data-en="Evaluation">评价体系</div>
+          <a class="mega-link" href="evaluation.html#evaluation" data-zh="三段式评价架构" data-en="3-stage architecture">三段式评价架构</a>
+          <a class="mega-link" href="evaluation.html#flywheel" data-zh="迭代支撑与数据飞轮" data-en="Iteration flywheel">迭代支撑与数据飞轮</a>
         </div>
       </div>
     </div>
   </div>
 
   <div class="mega-body" data-mega="nmds">
-    <div class="mega-feature">
-      <div>
-        <div class="mega-feature-top">
-          <span class="mega-feature-code">NMDS</span>
-          <span class="mega-status-pill" data-zh="暂未开放" data-en="Coming soon">暂未开放</span>
-        </div>
-        <h4 data-zh="灵巧操作力交互数采与评测平台" data-en="Dexterous manipulation force-interaction platform">灵巧操作力交互数采与评测平台</h4>
-        <p data-zh="产品专题页正在建设中，敬请期待。" data-en="The product page is under construction.">产品专题页正在建设中，敬请期待。</p>
-      </div>
-      <div class="mega-feature-actions">
-        <a class="text-link" href="nmds.html"><span data-zh="查看 NMDS 预告" data-en="NMDS preview">查看 NMDS 预告</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="text-link" href="#contact"><span data-zh="联系我们" data-en="Contact us">联系我们</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      </div>
+    <div class="mega-intro is-wide">
+      <strong>NMDS</strong>
+      <p data-zh="Norma Manipulation Data Station · 具身操作数据工位<br>面向操作能力的物理 AI 真值数据与评测基础设施" data-en="Norma Manipulation Data Station<br>Physical AI ground-truth data &amp; evaluation infrastructure for embodied manipulation" data-html="1">Norma Manipulation Data Station · 具身操作数据工位<br>面向操作能力的物理 AI 真值数据与评测基础设施</p>
+      <a class="text-link" href="nmds.html"><span data-zh="了解 NMDS" data-en="Explore NMDS">了解 NMDS</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </div>
 
@@ -102,12 +89,12 @@
           <span class="mega-feature-code">BSR-KineForce</span>
           <span class="mega-status-pill is-live">1,000 Hz</span>
         </div>
-        <h4 data-zh="物理真值多模态运控数据库" data-en="Physics-grounded multimodal locomotion database">物理真值多模态运控数据库</h4>
-        <p data-zh="动捕、六维地面力、SMPL 与脱敏视频，全链路硬件锁帧。" data-en="Frame-locked mocap, 6D ground force, SMPL and privacy-safe video for Physical AI.">动捕、六维地面力、SMPL 与脱敏视频，全链路硬件锁帧。</p>
+        <h4 data-zh="物理真值多模态运动数据集" data-en="Physics-grounded multimodal locomotion dataset">物理真值多模态运动数据集</h4>
+        <p data-zh="动捕与测力硬件锁帧，四模态全链路精准同步。" data-en="Hardware-locked mocap &amp; 6D ground forces, with four-modal full-chain synchronization." data-html="1">动捕与测力硬件锁帧，四模态全链路精准同步。</p>
       </div>
       <div class="mega-feature-actions">
         <a class="text-link" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener"><span data-zh="访问 BSR-KineForce" data-en="Open BSR-KineForce">访问 BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-        <a class="text-link" href="services.html#data-service"><span data-zh="数据服务" data-en="Data services">数据服务</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="text-link" href="pipeline.html#repo-tree"><span data-zh="标准数据结构" data-en="Repository structure">标准数据结构</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </div>
@@ -118,19 +105,17 @@
   <div class="mob-group expanded">
     <button type="button" class="mob-group-btn"><span>LRDT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="mob-links">
+      <a href="index.html" aria-current="page" data-zh="LRDT 平台首页" data-en="LRDT Home">LRDT 平台首页</a>
       <a href="index.html#lab" data-zh="3D 实验室导览" data-en="3D lab tour">3D 实验室导览</a>
       <a href="testbed.html" data-zh="场景化实验底座" data-en="Physical testbed">场景化实验底座</a>
       <a href="pipeline.html" data-zh="高质量数据管线" data-en="Data pipeline">高质量数据管线</a>
-      <a href="evaluation.html" data-zh="系统性评测体系" data-en="Evaluation system">系统性评测体系</a>
-      <div class="mob-links-sep" aria-hidden="true"></div>
-      <a href="services.html" data-zh="数据与评测服务" data-en="Services">数据与评测服务</a>
-      <a href="about.html" data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</a>
+      <a href="evaluation.html" data-zh="系统性评价体系" data-en="Evaluation system">系统性评价体系</a>
     </div>
   </div>
   <div class="mob-group">
-    <button type="button" class="mob-group-btn"><span>NMDS<em class="mob-badge" data-zh="暂无" data-en="Soon">暂无</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="mob-group-btn"><span>NMDS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="mob-links">
-      <a href="nmds.html" data-zh="NMDS 预告" data-en="NMDS preview">NMDS 预告</a>
+      <a href="nmds.html" data-zh="具身操作数据工位" data-en="Manipulation Data Station">具身操作数据工位</a>
     </div>
   </div>
   <div class="mob-group">
@@ -157,22 +142,23 @@
   <section id="lab" aria-label="物理 AI 真值数据与性能评测三维实验空间">
     <div id="stage"></div>
     <div id="poster" aria-hidden="true">
-      <img id="room" src="assets/room.webp" alt="">
+      <img id="room" src="assets/room.webp?v=f6f2e83a" data-overview-src="assets/room.webp?v=f6f2e83a" alt="">
     </div>
     <div id="shade" aria-hidden="true"></div>
+    <div id="stageLoading" role="status" aria-live="polite"><span data-zh="3D 交互场景加载中…" data-en="Loading interactive 3D…">3D 交互场景加载中…</span></div>
 
     <section id="intro">
-      <div class="hero-product"><strong>LRDT</strong><span data-zh="运动能力" data-en="Locomotion">运动能力</span></div>
-      <h1 data-zh="<span class=&quot;t-mute&quot;>物理 AI </span>真值数据<br><span class=&quot;t-mute&quot;>与</span>性能评测<span class=&quot;t-mute&quot;>平台</span>" data-en="<span class=&quot;t-mute&quot;>Physical AI</span><br>ground truth<span class=&quot;t-mute&quot;> &amp;</span><br>performance evaluation" data-html="1"><span class="t-mute">物理 AI </span>真值数据<br><span class="t-mute">与</span>性能评测<span class="t-mute">平台</span></h1>
-      <p class="sub" data-zh="一个场景化实验底座、一条高质量数据管线、一套系统性评测体系，打通物理世界到策略进化的闭环。" data-en="One physical testbed, one data pipeline and one evaluation system — closing the loop from physical experiments to policy evolution.">一个场景化实验底座、一条高质量数据管线、一套系统性评测体系，打通物理世界到策略进化的闭环。</p>
+      <div class="hero-product"><strong>LRDT</strong><span>Locomotion Robot Data &amp; Testing Platform</span></div>
+      <h1 data-zh="<span class=&quot;t-mute&quot;>面向运动能力的</span>物理 AI<br>真值数据<span class=&quot;t-mute&quot;>与</span>评测<span class=&quot;t-mute&quot;>基础设施</span>" data-en="<span class=&quot;t-mute&quot;>Physical AI</span><br>Ground Truth<span class=&quot;t-mute&quot;> &amp;</span><br>Evaluation Infrastructure" data-html="1"><span class="t-mute">面向运动能力的</span>物理 AI<br>真值数据<span class="t-mute">与</span>评测<span class="t-mute">基础设施</span></h1>
+      <p class="sub" data-zh="一个场景化实验底座、一条高质量数据管线、一套系统性评价体系，打通物理世界到策略进化的闭环。" data-en="One physical testbed, one data pipeline and one evaluation system — closing the loop from physical experiments to policy evolution.">一个场景化实验底座、一条高质量数据管线、一套系统性评价体系，打通物理世界到策略进化的闭环。</p>
       <div class="actions">
         <button class="primary" id="tour" type="button">
           <i data-icon="play"></i>
           <span data-zh="沉浸式导览" data-en="Guided tour">沉浸式导览</span>
         </button>
-        <a class="action-pill" href="#live-replay">
+        <a class="action-pill" href="pipeline.html#live-replay-sec">
           <span data-zh="探索数据回放" data-en="Live replay">探索数据回放</span>
-          <i data-icon="arrowDown"></i>
+          <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
       </div>
     </section>
@@ -181,7 +167,7 @@
       <span class="tour-live-dot" aria-hidden="true"></span>
       <span class="tour-label" data-zh="导览中" data-en="Touring">导览中</span>
       <span class="tour-sep" aria-hidden="true">·</span>
-      <strong id="tourSceneName">平面场地</strong>
+      <strong id="tourSceneName" data-zh="平面场地" data-en="Level ground">平面场地</strong>
       <span id="tourStepCount">01/09</span>
       <button id="stopTourBtn" type="button" aria-label="结束导览">
         <i data-icon="pause"></i>
@@ -206,14 +192,14 @@
         </div>
       </div>
       <div class="detail-content" id="detailContent">
-        <h2 id="detailTitle">平面场地</h2>
+        <h2 id="detailTitle" data-zh="平面场地" data-en="Level ground">平面场地</h2>
         <div class="detail-media" id="detailMedia">
-          <img id="detailImg" src="assets/zones/level.webp" alt="平面场地实景图">
+          <img id="detailImg" src="assets/zones/level.webp?v=fae710fc" alt="平面场地实景图" decoding="async">
         </div>
         <p id="detailDesc"></p>
         <div class="detail-specs" id="tech"></div>
         <div class="detail-footer">
-          <a class="action" id="detailCta" href="#live-replay">
+          <a class="action" id="detailCta" href="pipeline.html#live-replay-sec">
             <span id="detailCtaText" data-zh="查看动捕与测力回放" data-en="Explore live replay">查看动捕与测力回放</span>
             <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
@@ -258,282 +244,37 @@
     
     <section class="section" id="lrdt-pillars">
       <div class="wrap">
-        <div class="section-head reveal is-center"><h2 data-zh="一个底座，一条管线，<br><span class=&quot;t-mute&quot;>一套体系。</span>" data-en="One testbed. One pipeline.<br><span class=&quot;t-mute&quot;>One system.</span>" data-html="1">一个底座，一条管线，<br><span class="t-mute">一套体系。</span></h2><p data-zh="LRDT 是面向具身机器人“运动能力”的物理 AI 真值数据与性能评测平台。" data-en="LRDT is the Physical AI ground-truth and evaluation platform for embodied locomotion.">LRDT 是面向具身机器人“运动能力”的物理 AI 真值数据与性能评测平台。</p></div>
+        <div class="section-head reveal is-center"><h2 data-zh="一个底座<span class=&quot;hd-dot&quot;>·</span>一条管线<span class=&quot;hd-dot&quot;>·</span>一套体系" data-en="One Testbed<span class=&quot;hd-dot&quot;>·</span>One Pipeline<span class=&quot;hd-dot&quot;>·</span>One System" data-html="1">一个底座<span class="hd-dot">·</span>一条管线<span class="hd-dot">·</span>一套体系</h2><p data-zh="服务于具身机器人运动能力的物理 AI 真值数采与性能评测" data-en="Serving Physical AI ground-truth data capture &amp; performance evaluation for embodied locomotion">服务于具身机器人运动能力的物理 AI 真值数采与性能评测</p></div>
         <div class="pillar-grid reveal reveal-d1">
           <article class="pillar-tile">
             <div class="pillar-copy">
               <span class="pillar-num">01</span>
               <h3 data-zh="一个场景化实验底座" data-en="One physical testbed">一个场景化实验底座</h3>
-              <p data-zh="9 大可调物理地形，六维测力与光学动捕硬件锁帧，复现真实复杂工况。" data-en="Nine reconfigurable terrains with 6D force plates and optical mocap on one clock.">9 大可调物理地形，六维测力与光学动捕硬件锁帧，复现真实复杂工况。</p>
-              <a class="text-link" href="testbed.html"><span data-zh="查看实验底座" data-en="Explore the testbed">查看实验底座</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <ul class="pillar-points"><li><span data-zh="一族自研计量级实验设备" data-en="In-house metrology-grade test equipment" data-html="1">一族自研计量级实验设备</span></li><li><span data-zh="工况参数连续可调" data-en="Continuously adjustable test parameters" data-html="1">工况参数连续可调</span></li><li><span data-zh="全地形地面测力与动捕" data-en="Full-terrain 6D force &amp; optical mocap" data-html="1">全地形地面测力与动捕</span></li><li><span data-zh="服务于数采与评测" data-en="Serving both data capture &amp; evaluation" data-html="1">服务于数采与评测</span></li></ul>
+              <a class="text-link pillar-hit" href="testbed.html"><span data-zh="查看实验底座" data-en="Explore the testbed">查看实验底座</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
-            <div class="pillar-media"><img src="assets/shot_2.webp" alt="可调物理地形实验场地" decoding="async"></div>
+            <div class="pillar-media"><img src="assets/shot_2.webp?v=3db4ae43" alt="可调物理地形实验场地" decoding="async"></div>
           </article>
 
           <article class="pillar-tile">
             <div class="pillar-copy">
               <span class="pillar-num">02</span>
               <h3 data-zh="一条高质量数据管线" data-en="One data pipeline">一条高质量数据管线</h3>
-              <p data-zh="同步采集、物理质检与分层封装，输出可直接用于训练的真值数据。" data-en="Synchronized capture, physics QA and layered packaging for training-ready ground truth.">同步采集、物理质检与分层封装，输出可直接用于训练的真值数据。</p>
-              <a class="text-link" href="#pipeline"><span data-zh="查看数据管线" data-en="Explore the pipeline">查看数据管线</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <ul class="pillar-points"><li><span data-zh="全链路质量门控" data-en="End-to-end quality gating" data-html="1">全链路质量门控</span></li><li><span data-zh="多维度标签标注" data-en="Multi-dimensional annotation" data-html="1">多维度标签标注</span></li><li><span data-zh="自动化数据处理" data-en="Automated data processing" data-html="1">自动化数据处理</span></li><li><span data-zh="通用骨骼与格式转换" data-en="Unified skeleton &amp; format conversion" data-html="1">通用骨骼与格式转换</span></li></ul>
+              <a class="text-link pillar-hit" href="pipeline.html"><span data-zh="查看数据管线" data-en="Explore the pipeline">查看数据管线</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
-            <div class="pillar-media"><img src="assets/shot_0.jpg" alt="测力阵列与光学动捕采集现场" decoding="async"></div>
+            <div class="pillar-media"><img src="assets/shot_0.webp?v=c6f10b8c" alt="测力阵列与光学动捕采集现场" decoding="async"></div>
           </article>
 
           <article class="pillar-tile">
             <div class="pillar-copy">
               <span class="pillar-num">03</span>
-              <h3 data-zh="一套系统性评测体系" data-en="One evaluation system">一套系统性评测体系</h3>
-              <p data-zh="对齐行业规范，以 141 项定量指标客观标定每一次迭代。" data-en="Standards-aligned, with 141 quantitative metrics for every iteration.">对齐行业规范，以 141 项定量指标客观标定每一次迭代。</p>
-              <a class="text-link" href="#evaluation"><span data-zh="查看评测体系" data-en="Explore evaluation">查看评测体系</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <h3 data-zh="一套系统性评价体系" data-en="One evaluation system">一套系统性评价体系</h3>
+              <ul class="pillar-points"><li><span data-zh="运动能力与评分维度矩阵" data-en="Locomotion capability &amp; scoring matrix" data-html="1">运动能力与评分维度矩阵</span></li><li><span data-zh="对齐行业规范" data-en="Aligned with industry standards" data-html="1">对齐行业规范</span></li><li><span data-zh="响应企业定制" data-en="Customizable for enterprise needs" data-html="1">响应企业定制</span></li><li><span data-zh="迭代支撑与数据飞轮" data-en="Iteration support &amp; data flywheel" data-html="1">迭代支撑与数据飞轮</span></li></ul>
+              <a class="text-link pillar-hit" href="evaluation.html"><span data-zh="查看评价体系" data-en="Explore evaluation">查看评价体系</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
-            <div class="pillar-media"><img src="assets/zones/lift.webp" alt="升降台攀越评测场景" decoding="async"></div>
+            <div class="pillar-media"><img src="assets/zones/lift.webp?v=084f7700" alt="升降台攀越评测场景" decoding="async"></div>
           </article>
-        </div>
-      </div>
-    </section>
-    
-    
-    <section class="section section-subtle" id="pipeline">
-      <div class="wrap">
-        <div class="section-head reveal"><h2 data-zh="一条高质量数据管线" data-en="A high-quality data pipeline">一条高质量数据管线</h2><div class="head-aside"><p data-zh="硬件锁帧的多模态采集，经物理质检与分层封装，交付可直接用于训练与评测的真值数据。" data-en="Frame-locked multimodal capture, physics QA and layered packaging — ground truth ready for training and evaluation.">硬件锁帧的多模态采集，经物理质检与分层封装，交付可直接用于训练与评测的真值数据。</p><a class="text-link" href="pipeline.html"><span data-zh="完整管线规范" data-en="Full pipeline spec">完整管线规范</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
-        <div class="reveal reveal-d1">
-          
-    <div class="replay-wrap" id="live-replay">
-      <div class="replay-bar">
-        <div class="replay-bar-title">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span data-zh="同步数据回放" data-en="Live sync replay">同步数据回放</span>
-        </div>
-        <a class="text-link" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener">
-          <span>BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
-        </a>
-      </div>
-      <iframe id="motion" class="replay-iframe" data-src="replay.html?v=ad7b7a60" title="KINEFORCE 动捕骨架、SMPL 网格点与六维力同步回放"></iframe>
-    </div>
-    
-        </div>
-        <div class="pipe-cols reveal reveal-d2">
-          <div class="pipe-col">
-            <h3 class="pipe-col-title" data-zh="端到端流程" data-en="End-to-end flow">端到端流程</h3>
-            <ol class="pipe-list">
-              <li><b>01</b><span data-zh="同步采集" data-en="Synchronized capture" data-html="1">同步采集</span></li><li><b>02</b><span data-zh="坐标系统一" data-en="Unified coordinates" data-html="1">坐标系统一</span></li><li><b>03</b><span data-zh="异常清理" data-en="Anomaly cleaning" data-html="1">异常清理</span></li><li><b>04</b><span data-zh="多格式封装" data-en="Multi-format packaging" data-html="1">多格式封装</span></li><li><b>05</b><span data-zh="物理质检" data-en="Physics QA" data-html="1">物理质检</span></li><li><b>06</b><span data-zh="校验发布" data-en="Verified release" data-html="1">校验发布</span></li>
-            </ol>
-          </div>
-<div class="pipe-col">
-            <h3 class="pipe-col-title" data-zh="质量体系" data-en="Quality system">质量体系</h3>
-            <ol class="pipe-list">
-              <li><b>01</b><span data-zh="跨模态时空对齐" data-en="Cross-modal alignment" data-html="1">跨模态时空对齐</span></li><li><b>02</b><span data-zh="运动学保真度" data-en="Kinematic fidelity" data-html="1">运动学保真度</span></li><li><b>03</b><span data-zh="六维力与接触验证" data-en="6D force &amp; contact" data-html="1">六维力与接触验证</span></li><li><b>04</b><span data-zh="接触动力学验证" data-en="Contact dynamics" data-html="1">接触动力学验证</span></li><li><b>05</b><span data-zh="参数化人体拟合精度" data-en="Parametric body fit" data-html="1">参数化人体拟合精度</span></li><li><b>06</b><span data-zh="输出数据格式验证" data-en="Output format check" data-html="1">输出数据格式验证</span></li>
-            </ol>
-          </div>
-<div class="pipe-col">
-            <h3 class="pipe-col-title" data-zh="数据分层" data-en="Data layers">数据分层</h3>
-            <ol class="pipe-list">
-              <li><b>01</b><span data-zh="运动学骨架" data-en="Kinematic skeleton" data-html="1">运动学骨架</span></li><li><b>02</b><span data-zh="6 维地面力与 CoP" data-en="6D GRF &amp; CoP" data-html="1">6 维地面力与 CoP</span></li><li><b>03</b><span data-zh="SMPL / AMASS 对齐" data-en="SMPL / AMASS alignment" data-html="1">SMPL / AMASS 对齐</span></li><li><b>04</b><span data-zh="任务语义与视频" data-en="Task semantics &amp; video" data-html="1">任务语义与视频</span></li><li><b>05</b><span data-zh="质量报告" data-en="Quality report" data-html="1">质量报告</span></li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    
-    <section class="section section-dark" id="evaluation">
-      <div class="wrap">
-        <div class="section-head reveal"><h2 data-zh="一套系统性评测体系" data-en="A systematic evaluation system">一套系统性评测体系</h2><div class="head-aside"><p data-zh="对齐国内外行业规范，以 141 项定量指标与 12 套分析模板，客观标定每一次迭代。" data-en="Aligned with national and international standards — 141 quantitative metrics and 12 analysis templates for every iteration.">对齐国内外行业规范，以 141 项定量指标与 12 套分析模板，客观标定每一次迭代。</p><a class="text-link" href="evaluation.html"><span data-zh="完整指标与模板" data-en="Full metrics &amp; templates" data-html="1">完整指标与模板</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
-
-        <div class="eval-kpi-row reveal reveal-d1">
-          <div class="eval-kpi"><strong data-count-to="141">141</strong><span data-zh="项 NMIT 定量指标" data-en="NMIT quantitative metrics">项 NMIT 定量指标</span></div>
-          <div class="eval-kpi"><strong data-count-to="12">12</strong><span data-zh="套通用分析模板" data-en="Analysis templates">套通用分析模板</span></div>
-          <div class="eval-kpi"><strong data-count-to="8" data-count-suffix="+">8+</strong><span data-zh="项国内外行业规范" data-en="Industry standards">项国内外行业规范</span></div>
-        </div>
-
-        <div class="eval-bench reveal reveal-d1">
-          <div class="eval-nav" role="tablist">
-            <span class="eval-indicator" id="evalIndicator" aria-hidden="true"></span>
-            <button type="button" class="eval-tab active" role="tab" aria-selected="true" data-eval-tab="gait"><span data-zh="一、步态表现" data-en="1. Gait">一、步态表现</span><em>46</em></button>
-<button type="button" class="eval-tab" role="tab" aria-selected="false" data-eval-tab="endurance"><span data-zh="二、续航能力" data-en="2. Endurance">二、续航能力</span><em>9</em></button>
-<button type="button" class="eval-tab" role="tab" aria-selected="false" data-eval-tab="energy"><span data-zh="三、能耗效率" data-en="3. Energy">三、能耗效率</span><em>9</em></button>
-<button type="button" class="eval-tab" role="tab" aria-selected="false" data-eval-tab="durability"><span data-zh="四、长时耐久" data-en="4. Durability">四、长时耐久</span><em>4</em></button>
-<button type="button" class="eval-tab" role="tab" aria-selected="false" data-eval-tab="payload"><span data-zh="五、负载稳定" data-en="5. Payload">五、负载稳定</span><em>5</em></button>
-<button type="button" class="eval-tab" role="tab" aria-selected="false" data-eval-tab="disturbance"><span data-zh="六、抗干扰恢复" data-en="6. Disturbance">六、抗干扰恢复</span><em>4</em></button>
-          </div>
-          <div class="eval-stage">
-            
-            <div class="eval-pane active" data-eval-pane="gait">
-              <div class="eval-pane-head">
-                <h3 data-zh="步态运动学与动力学评估" data-en="Gait kinematics & kinetics">步态运动学与动力学评估</h3>
-                <span class="eval-pane-count"><span data-zh="46 / 77 条具身指标 · " data-en="46 / 77 embodied · ">46 / 77 条具身指标 · </span><strong>60%</strong></span>
-              </div>
-              <div class="eval-bar-track"><div class="eval-bar-fill" data-pct="60%"></div></div>
-              <p class="eval-pane-desc" data-zh="结合高速动捕与足底六维力双峰曲线，量化双足与四足在平地、斜坡、楼梯及复杂地形下的协调性、对称性与速度跟踪误差。" data-en="Quantifies coordination, stride symmetry, and velocity tracking across flat, ramp, stairs, and rough terrains.">结合高速动捕与足底六维力双峰曲线，量化双足与四足在平地、斜坡、楼梯及复杂地形下的协调性、对称性与速度跟踪误差。</p>
-              <div class="eval-metric-list">
-                <div class="eval-metric-row"><b>01</b><span class="eval-metric-name" data-zh="步频 / 步长偏差与速度跟踪误差" data-en="Cadence, stride & velocity error">步频 / 步长偏差与速度跟踪误差</span><span class="eval-metric-sym">v_err</span></div>
-<div class="eval-metric-row"><b>02</b><span class="eval-metric-name" data-zh="支撑冲量对称性指数" data-en="Stance impulse symmetry">支撑冲量对称性指数</span><span class="eval-metric-sym">SI</span></div>
-<div class="eval-metric-row"><b>03</b><span class="eval-metric-name" data-zh="步态相位协调指数" data-en="Phase coordination index">步态相位协调指数</span><span class="eval-metric-sym">PCI / Δφ</span></div>
-<div class="eval-metric-row"><b>04</b><span class="eval-metric-name" data-zh="Fz 双峰冲量曲线与最大爬坡坡度" data-en="Fz dual-peak GRF & max slope">Fz 双峰冲量曲线与最大爬坡坡度</span><span class="eval-metric-sym">Fz_peak</span></div>
-              </div>
-              <div class="eval-pane-std">
-                <span class="eval-std-label" data-zh="对标规范" data-en="Standards">对标规范</span>
-                <span class="eval-std-tag">GB/T 44251-2024</span>
-<span class="eval-std-tag">ISO 18646-5</span>
-              </div>
-            </div>
-            <div class="eval-pane" data-eval-pane="endurance">
-              <div class="eval-pane-head">
-                <h3 data-zh="连续续航与工况达成度评估" data-en="Continuous endurance & range">连续续航与工况达成度评估</h3>
-                <span class="eval-pane-count"><span data-zh="9 / 77 条具身指标 · " data-en="9 / 77 embodied · ">9 / 77 条具身指标 · </span><strong>12%</strong></span>
-              </div>
-              <div class="eval-bar-track"><div class="eval-bar-fill" data-pct="12%"></div></div>
-              <p class="eval-pane-desc" data-zh="在跑台与可调坡道条件下连续实测静立待机、空载及额定负载续航里程，追踪电量下降末期的步态漂移。" data-en="Continuous range validation under unloaded, loaded, and sloped walking while tracking low-battery gait drift.">在跑台与可调坡道条件下连续实测静立待机、空载及额定负载续航里程，追踪电量下降末期的步态漂移。</p>
-              <div class="eval-metric-list">
-                <div class="eval-metric-row"><b>01</b><span class="eval-metric-name" data-zh="单次满电连续行走里程与时长" data-en="Single-charge range & duration">单次满电连续行走里程与时长</span><span class="eval-metric-sym">D_max</span></div>
-<div class="eval-metric-row"><b>02</b><span class="eval-metric-name" data-zh="静立平衡待机保持时长" data-en="Static standing endurance">静立平衡待机保持时长</span><span class="eval-metric-sym">T_idle</span></div>
-<div class="eval-metric-row"><b>03</b><span class="eval-metric-name" data-zh="标称续航里程实测达成率" data-en="Nominal range achievement rate">标称续航里程实测达成率</span><span class="eval-metric-sym">η_range</span></div>
-<div class="eval-metric-row"><b>04</b><span class="eval-metric-name" data-zh="低电末期步态稳定性漂移量" data-en="Low-battery gait drift">低电末期步态稳定性漂移量</span><span class="eval-metric-sym">Δ_gait</span></div>
-              </div>
-              <div class="eval-pane-std">
-                <span class="eval-std-label" data-zh="对标规范" data-en="Standards">对标规范</span>
-                <span class="eval-std-tag">CR-4-05-2026</span>
-<span class="eval-std-tag">GB/T 48317.4-2026</span>
-              </div>
-            </div>
-            <div class="eval-pane" data-eval-pane="energy">
-              <div class="eval-pane-head">
-                <h3 data-zh="运输代价与绿色能效分级" data-en="Cost of transport & grading">运输代价与绿色能效分级</h3>
-                <span class="eval-pane-count"><span data-zh="9 / 77 条具身指标 · " data-en="9 / 77 embodied · ">9 / 77 条具身指标 · </span><strong>12%</strong></span>
-              </div>
-              <div class="eval-bar-track"><div class="eval-bar-fill" data-pct="12%"></div></div>
-              <p class="eval-pane-desc" data-zh="同步采集整机电压电流与机械做功功率，计算全速段运输代价 CoT，并按团体标准完成能效分级评定。" data-en="Synchronizes bus power and mechanical output to compute Cost of Transport (CoT) and efficiency grades.">同步采集整机电压电流与机械做功功率，计算全速段运输代价 CoT，并按团体标准完成能效分级评定。</p>
-              <div class="eval-metric-list">
-                <div class="eval-metric-row"><b>01</b><span class="eval-metric-name" data-zh="整机与净运输代价" data-en="Total & net cost of transport">整机与净运输代价</span><span class="eval-metric-sym">CoT</span></div>
-<div class="eval-metric-row"><b>02</b><span class="eval-metric-name" data-zh="能效与绿色分级评定" data-en="Energy efficiency grading">能效与绿色分级评定</span><span class="eval-metric-sym">T/CMIF 304</span></div>
-<div class="eval-metric-row"><b>03</b><span class="eval-metric-name" data-zh="静立底耗功耗与行进峰值功率" data-en="Standby baseline & peak power">静立底耗功耗与行进峰值功率</span><span class="eval-metric-sym">P_peak</span></div>
-<div class="eval-metric-row"><b>04</b><span class="eval-metric-name" data-zh="机械功与电功率综合转换效率" data-en="Electro-mechanical efficiency">机械功与电功率综合转换效率</span><span class="eval-metric-sym">η_em</span></div>
-              </div>
-              <div class="eval-pane-std">
-                <span class="eval-std-label" data-zh="对标规范" data-en="Standards">对标规范</span>
-                <span class="eval-std-tag">T/CMIF 304</span>
-<span class="eval-std-tag">ASTM WK86916</span>
-              </div>
-            </div>
-            <div class="eval-pane" data-eval-pane="durability">
-              <div class="eval-pane-head">
-                <h3 data-zh="长时连续运行可靠性与热漂移" data-en="Long-horizon reliability & thermal drift">长时连续运行可靠性与热漂移</h3>
-                <span class="eval-pane-count"><span data-zh="4 / 77 条具身指标 · " data-en="4 / 77 embodied · ">4 / 77 条具身指标 · </span><strong>5%</strong></span>
-              </div>
-              <div class="eval-bar-track"><div class="eval-bar-fill" data-pct="5%"></div></div>
-              <p class="eval-pane-desc" data-zh="面向整机量产可靠性验证，统计长周期跑台测试下的首次无故障里程、百小时停机频次与关节温升步态退化。" data-en="Production reliability testing measuring MTBF run length, stops per 100h, and thermal gait degradation.">面向整机量产可靠性验证，统计长周期跑台测试下的首次无故障里程、百小时停机频次与关节温升步态退化。</p>
-              <div class="eval-metric-list">
-                <div class="eval-metric-row"><b>01</b><span class="eval-metric-name" data-zh="首次非计划停机连续行走里程" data-en="First-stop continuous mileage">首次非计划停机连续行走里程</span><span class="eval-metric-sym">MTBF</span></div>
-<div class="eval-metric-row"><b>02</b><span class="eval-metric-name" data-zh="百小时平均故障 / 失稳停机率" data-en="Fault stops per 100 hours">百小时平均故障 / 失稳停机率</span><span class="eval-metric-sym">λ_100h</span></div>
-<div class="eval-metric-row"><b>03</b><span class="eval-metric-name" data-zh="试验前后运动学基准对比偏差" data-en="Pre / post baseline deviation">试验前后运动学基准对比偏差</span><span class="eval-metric-sym">Δ_base</span></div>
-<div class="eval-metric-row"><b>04</b><span class="eval-metric-name" data-zh="关节温升过程步态动态漂移" data-en="Thermal operating gait drift">关节温升过程步态动态漂移</span><span class="eval-metric-sym">Δ_therm</span></div>
-              </div>
-              <div class="eval-pane-std">
-                <span class="eval-std-label" data-zh="对标规范" data-en="Standards">对标规范</span>
-                <span class="eval-std-tag">GB/T 38124-2019</span>
-<span class="eval-std-tag">ISO/TS 25213</span>
-              </div>
-            </div>
-            <div class="eval-pane" data-eval-pane="payload">
-              <div class="eval-pane-head">
-                <h3 data-zh="对称与偏置负载运动稳定性" data-en="Symmetric & offset payload stability">对称与偏置负载运动稳定性</h3>
-                <span class="eval-pane-count"><span data-zh="5 / 77 条具身指标 · " data-en="5 / 77 embodied · ">5 / 77 条具身指标 · </span><strong>6%</strong></span>
-              </div>
-              <div class="eval-bar-track"><div class="eval-bar-fill" data-pct="6%"></div></div>
-              <p class="eval-pane-desc" data-zh="考核整机在肩背与胸前对称配重及单侧偏心载荷下的最大通过坡度、横向偏移量及支撑反力重分配特性。" data-en="Validates loaded slope capability, lateral path drift, and 6D force redistribution under offset loads.">考核整机在肩背与胸前对称配重及单侧偏心载荷下的最大通过坡度、横向偏移量及支撑反力重分配特性。</p>
-              <div class="eval-metric-list">
-                <div class="eval-metric-row"><b>01</b><span class="eval-metric-name" data-zh="平地稳定行进最大对称负载" data-en="Max flat symmetric payload">平地稳定行进最大对称负载</span><span class="eval-metric-sym">M_sym</span></div>
-<div class="eval-metric-row"><b>02</b><span class="eval-metric-name" data-zh="额定负载下最大稳定爬坡角度" data-en="Loaded max stable slope">额定负载下最大稳定爬坡角度</span><span class="eval-metric-sym">θ_load</span></div>
-<div class="eval-metric-row"><b>03</b><span class="eval-metric-name" data-zh="单侧偏置载荷极限耐受质量" data-en="Max offset load tolerance">单侧偏置载荷极限耐受质量</span><span class="eval-metric-sym">M_off</span></div>
-<div class="eval-metric-row"><b>04</b><span class="eval-metric-name" data-zh="偏心载荷引起的横向航向漂移" data-en="Offset-induced lateral drift">偏心载荷引起的横向航向漂移</span><span class="eval-metric-sym">Δ_yaw</span></div>
-              </div>
-              <div class="eval-pane-std">
-                <span class="eval-std-label" data-zh="对标规范" data-en="Standards">对标规范</span>
-                <span class="eval-std-tag">GB/T 44251-2024</span>
-<span class="eval-std-tag">CR-4-05-2026</span>
-              </div>
-            </div>
-            <div class="eval-pane" data-eval-pane="disturbance">
-              <div class="eval-pane-head">
-                <h3 data-zh="动态扰动耐受与平衡恢复" data-en="Perturbation tolerance & recovery">动态扰动耐受与平衡恢复</h3>
-                <span class="eval-pane-count"><span data-zh="4 / 77 条具身指标 · " data-en="4 / 77 embodied · ">4 / 77 条具身指标 · </span><strong>5%</strong></span>
-              </div>
-              <div class="eval-bar-track"><div class="eval-bar-fill" data-pct="5%"></div></div>
-              <p class="eval-pane-desc" data-zh="利用跑台可控带速阶跃突变与可复现冲击施加，记录机器人在跌倒边界内的恢复时间、调整步数与足底实受冲量。" data-en="Measures recovery time, recovery steps, and measured impulse under repeatable belt-speed perturbations.">利用跑台可控带速阶跃突变与可复现冲击施加，记录机器人在跌倒边界内的恢复时间、调整步数与足底实受冲量。</p>
-              <div class="eval-metric-list">
-                <div class="eval-metric-row"><b>01</b><span class="eval-metric-name" data-zh="连续可恢复带速突变最大阈值" data-en="Max recoverable belt step">连续可恢复带速突变最大阈值</span><span class="eval-metric-sym">Δv_max</span></div>
-<div class="eval-metric-row"><b>02</b><span class="eval-metric-name" data-zh="受扰至重回稳态步态恢复时间" data-en="Steady-state recovery time">受扰至重回稳态步态恢复时间</span><span class="eval-metric-sym">T_rec</span></div>
-<div class="eval-metric-row"><b>03</b><span class="eval-metric-name" data-zh="平衡重构所需调节支撑步数" data-en="Recovery step count">平衡重构所需调节支撑步数</span><span class="eval-metric-sym">N_step</span></div>
-<div class="eval-metric-row"><b>04</b><span class="eval-metric-name" data-zh="测力阵实测地面冲击与水平冲量" data-en="Measured ground impact impulse">测力阵实测地面冲击与水平冲量</span><span class="eval-metric-sym">J_imp</span></div>
-              </div>
-              <div class="eval-pane-std">
-                <span class="eval-std-label" data-zh="对标规范" data-en="Standards">对标规范</span>
-                <span class="eval-std-tag">ISO 18646-5</span>
-<span class="eval-std-tag">NMIT-Disturbance</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    
-    <section class="section" id="services">
-      <div class="wrap">
-        <div class="section-head reveal"><h2 data-zh="服务" data-en="Services">服务</h2><div class="head-aside"><p data-zh="提供可直接用于训练的物理真值数据，也开放场景化实验场地进行第三方评测。" data-en="Training-ready ground-truth data, and our physical testbed for third-party evaluation.">提供可直接用于训练的物理真值数据，也开放场景化实验场地进行第三方评测。</p></div></div>
-        <div class="services-duo reveal reveal-d1">
-          <article class="svc-card" id="data-service">
-            <div class="svc-media svc-media-typo">
-              <div class="svc-wordmark">BSR-KineForce</div>
-              <div class="svc-spec-line"><span>Mocap</span><span>6D GRF</span><span>SMPL</span><span>Video</span><span>1,000 Hz</span></div>
-            </div>
-            <div class="svc-body">
-              <h3 data-zh="数据服务" data-en="Data services">数据服务</h3>
-              <p data-zh="BSR-KineForce 汇集动捕、六维地面力、SMPL / AMASS 与脱敏视频的硬件锁帧真值，支持数据库授权与按工况定制采集。" data-en="BSR-KineForce brings frame-locked mocap, 6D ground force, SMPL / AMASS and privacy-safe video, via licensing or custom capture.">BSR-KineForce 汇集动捕、六维地面力、SMPL / AMASS 与脱敏视频的硬件锁帧真值，支持数据库授权与按工况定制采集。</p>
-              <div class="svc-actions">
-                <a class="btn btn-dark" href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener"><span data-zh="访问 BSR-KineForce" data-en="Open BSR-KineForce">访问 BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-                <a class="text-link" href="#contact"><span data-zh="定制采集" data-en="Custom capture">定制采集</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="svc-card" id="eval-service">
-            <div class="svc-media">
-              <img src="assets/zones/level.webp" alt="场景化实验场地实测现场" decoding="async">
-            </div>
-            <div class="svc-body">
-              <h3 data-zh="评测服务" data-en="Evaluation services">评测服务</h3>
-              <p data-zh="在我们的场景化实验场地进行进场实测，覆盖步态、续航、能耗、耐久、负载与抗干扰，输出可追溯的定量评测报告。" data-en="On-site testing in our physical testbed across gait, endurance, energy, durability, payload and disturbance, with traceable reports.">在我们的场景化实验场地进行进场实测，覆盖步态、续航、能耗、耐久、负载与抗干扰，输出可追溯的定量评测报告。</p>
-              <div class="svc-actions">
-                <a class="btn btn-dark" href="#contact" data-zh="预约评测" data-en="Book a test">预约评测</a>
-                <a class="text-link" href="testbed.html"><span data-zh="浏览实验场地" data-en="View the testbed">浏览实验场地</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    
-    
-    <section class="section section-subtle" id="about">
-      <div class="wrap">
-        <div class="about-band">
-          <div class="about-media reveal">
-            <img src="assets/about.webp" alt="佰赛睿物理实验环境" decoding="async">
-          </div>
-          <div class="about-copy reveal reveal-d1">
-            <h2 data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</h2>
-            <p data-zh="南京佰赛睿智能科技有限公司由<strong>国际仿生科学院院士</strong>领衔创办，依托二十余年运动力学与六维反力检测积累，打造软硬件一体化的具身智能真值数采与评测平台。" data-en="Founded by an <strong>Academician of the International Academy of Bionics</strong>, BSR builds integrated ground-truth capture and evaluation platforms on 20+ years of biomechanics research." data-html="1">南京佰赛睿智能科技有限公司由<strong>国际仿生科学院院士</strong>领衔创办，依托二十余年运动力学与六维反力检测积累，打造软硬件一体化的具身智能真值数采与评测平台。</p>
-            <div class="about-rows">
-              <div class="about-row"><strong data-zh="20+ 年" data-en="20+ years">20+ 年</strong><span data-zh="运动力学与六维反力研究" data-en="Biomechanics &amp; 6D force research" data-html="1">运动力学与六维反力研究</span></div>
-              <div class="about-row"><strong data-zh="全栈自研" data-en="Full stack">全栈自研</strong><span data-zh="地形、测力、工位与软件一体" data-en="Terrains, plates, stations &amp; software" data-html="1">地形、测力、工位与软件一体</span></div>
-              <div class="about-row"><strong data-zh="开放兼容" data-en="Open formats">开放兼容</strong><span>AMASS / SMPL / LeRobot</span></div>
-            </div>
-            <div class="mt-32">
-              <a class="text-link" href="about.html"><span data-zh="了解佰赛睿" data-en="More about BSR">了解佰赛睿</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -543,7 +284,6 @@
   <div class="wrap contact-grid">
     <div class="reveal">
       <h2 data-zh="开启合作交流" data-en="Work with us">开启合作交流</h2>
-      <p class="lead mt-16" data-zh="填写研发或检测需求，留言直达工程团队邮箱。" data-en="Share your project goals directly with BSR engineering.">填写研发或检测需求，留言直达工程团队邮箱。</p>
 
       <div class="contact-info-list">
         <div class="contact-line">
@@ -598,18 +338,18 @@
           <span class="field-error" aria-live="polite"></span>
         </div>
         <div class="field field-full">
-          <label for="fScope"><span data-zh="需求方向" data-en="Topic">需求方向</span></label>
+          <label for="fScope"><span data-zh="合作方向" data-en="Collaboration topic">合作方向</span></label>
           <select id="fScope" name="scope">
-            <option value="数据服务 / KINEFORCE 授权定制" data-zh="数据服务 / KINEFORCE 授权与定制采集" data-en="Data Service / KINEFORCE Licensing & Custom Capture">数据服务 / KINEFORCE 授权与定制采集</option>
-            <option value="第三方场景化场地评测" data-zh="评测服务 / 场景化实验场地第三方评测" data-en="Evaluation Service / On-Site Third-Party Testing">评测服务 / 场景化实验场地第三方评测</option>
-            <option value="LRTS 腿式机器人性能检测系统" data-zh="系统方案 / 腿式机器人性能检测系统（LRTS）" data-en="Turnkey System / Legged Robot Testing (LRTS)">系统方案 / 腿式机器人性能检测系统（LRTS）</option>
-            <option value="NMDS 具身操作数据工位" data-zh="系统方案 / 灵巧操作力交互系统（NMDS）" data-en="Turnkey System / Manipulation Data Station (NMDS)">系统方案 / 灵巧操作力交互系统（NMDS）</option>
-            <option value="其他合作交流" data-zh="其他技术合作与学术交流" data-en="Other Technical & Research Collaboration">其他技术合作与学术交流</option>
+            <option value="运动能力物理真值数据" data-zh="运动能力物理真值数据" data-en="Locomotion Physical Ground-Truth Data">运动能力物理真值数据</option>
+            <option value="运动能力评测服务" data-zh="运动能力评测服务" data-en="Locomotion Evaluation Services">运动能力评测服务</option>
+            <option value="实验室完整解决方案" data-zh="实验室完整解决方案" data-en="Complete Laboratory Solutions">实验室完整解决方案</option>
+            <option value="场景化实验设备" data-zh="场景化实验设备" data-en="Scenario-Based Testbed Equipment">场景化实验设备</option>
+            <option value="其他技术合作与交流" data-zh="其他技术合作与交流" data-en="Other Technical Collaboration & Exchange">其他技术合作与交流</option>
           </select>
         </div>
         <div class="field field-full">
-          <label for="fNotes"><span data-zh="需求简述（选填）" data-en="Project details (optional)">需求简述（选填）</span></label>
-          <textarea id="fNotes" name="notes" placeholder="可简述机型构型、关注工况（斜坡/楼梯/跑台/操作）或预期时间节点…" data-ph-zh="可简述机型构型、关注工况（斜坡/楼梯/跑台/操作）或预期时间节点…" data-ph-en="Briefly describe robot platform, target test zones, or timeline..."></textarea>
+          <label for="fNotes"><span data-zh="需求描述（选填）" data-en="Inquiry details (optional)">需求描述（选填）</span></label>
+          <textarea id="fNotes" name="notes" placeholder="简述拟与BSR团队交流、合作的方向" data-ph-zh="简述拟与BSR团队交流、合作的方向" data-ph-en="Briefly describe the direction you would like to discuss or collaborate on with the BSR team"></textarea>
         </div>
         <div class="form-err-banner" id="formErrBanner" role="alert"></div>
         <div class="form-foot">
@@ -632,46 +372,35 @@
   
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid-minimal">
       <div class="footer-brand">
-        <img src="assets/logo.svg" alt="BSR 佰赛睿">
-        <p class="footer-mission" data-zh="围绕 LRDT 运动能力平台与 BSR-KineForce 真值库，构建物理 AI 真值数据与机器人客观性能评测体系。" data-en="Building physics-grounded data and objective benchmarking platforms for Physical AI.">围绕 LRDT 运动能力平台与 BSR-KineForce 真值库，构建物理 AI 真值数据与机器人客观性能评测体系。</p>
+        <a class="footer-logo-link" href="index.html" aria-label="BSR 佰赛睿首页">
+          <img src="assets/logo.svg" alt="BSR 佰赛睿">
+        </a>
+        <p class="footer-mission" data-zh="南京佰赛睿智能科技有限公司（简称“BSR智能”）由国际仿生科学院院士领衔创办，汇聚机械力学、生物仿生学、机器人及人工智能等领域的国内外高层次专业人才。公司依托二十余年在动物运动神经调控、运动力学、反力检测与传感信息处理等方面的技术积累和工程实践，构建了面向运动与操作能力的物理AI真值数据与评测基础设施，服务于具身智能领域技术与产品的研发、评价。" data-en="Founded by an Academician of the International Academy of Bionics, Nanjing BSR Intelligence Technology Co., Ltd. (BSR Intelligence) brings together top talent in mechanics, bionics, robotics, and AI. Backed by over 20 years of engineering in animal motor neural control, biomechanics, reaction-force sensing, and signal processing, BSR builds Physical AI ground-truth data and evaluation infrastructure for embodied locomotion and manipulation.">南京佰赛睿智能科技有限公司（简称“BSR智能”）由国际仿生科学院院士领衔创办，汇聚机械力学、生物仿生学、机器人及人工智能等领域的国内外高层次专业人才。公司依托二十余年在动物运动神经调控、运动力学、反力检测与传感信息处理等方面的技术积累和工程实践，构建了面向运动与操作能力的物理AI真值数据与评测基础设施，服务于具身智能领域技术与产品的研发、评价。</p>
+        <nav class="footer-quick-nav" aria-label="页脚快捷导航">
+          <a href="index.html" data-zh="LRDT 首页" data-en="LRDT Home">LRDT 首页</a>
+          <a href="testbed.html" data-zh="实验底座" data-en="Testbed">实验底座</a>
+          <a href="pipeline.html" data-zh="数据管线" data-en="Pipeline">数据管线</a>
+          <a href="evaluation.html" data-zh="评价体系" data-en="Evaluation">评价体系</a>
+          <a href="nmds.html">NMDS</a>
+          <a href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener"><span>BSR-KineForce</span><svg class="link-arrow is-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+        </nav>
       </div>
 
-      <div>
-        <div class="footer-col-title" data-zh="LRDT 平台" data-en="LRDT Platform">LRDT 平台</div>
-        <ul class="footer-links">
-          <li><a href="testbed.html" data-zh="一个场景化实验底座" data-en="Physical Testbed">一个场景化实验底座</a></li>
-          <li><a href="pipeline.html" data-zh="一条高质量数据管线" data-en="Data Pipeline">一条高质量数据管线</a></li>
-          <li><a href="index.html#live-replay" data-zh="同步数据回放" data-en="Live Sync Replay">同步数据回放</a></li>
-          <li><a href="evaluation.html" data-zh="一套系统性评测体系" data-en="Evaluation System">一套系统性评测体系</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-col-title" data-zh="产品与生态" data-en="Products &amp; Ecosystem" data-html="1">产品与生态</div>
-        <ul class="footer-links">
-          <li><a href="https://kineforce.bsr-robotics.com" target="_blank" rel="noopener">BSR-KineForce</a></li>
-          <li><a href="nmds.html" data-zh="NMDS（即将上线）" data-en="NMDS (Coming soon)">NMDS（即将上线）</a></li>
-          <li><a href="services.html" data-zh="数据与评测服务" data-en="Data &amp; Eval Services" data-html="1">数据与评测服务</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-col-title" data-zh="公司" data-en="Company">公司</div>
-        <ul class="footer-links">
-          <li><a href="about.html#company" data-zh="关于佰赛睿" data-en="About BSR">关于佰赛睿</a></li>
-          <li><a href="about.html#heritage" data-zh="核心积淀" data-en="Heritage">核心积淀</a></li>
-          <li><a href="#contact" data-zh="开启合作交流" data-en="Contact">开启合作交流</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-col-title" data-zh="资源" data-en="Resources">资源</div>
-        <ul class="footer-links">
-          <li><a href="evaluation.html#standards" data-zh="对标行业标准" data-en="Industry Standards">对标行业标准</a></li>
-          <li><a href="#contact" data-zh="隐私与保密说明" data-en="Privacy &amp; NDA" data-html="1">隐私与保密说明</a></li>
-        </ul>
+      <div class="footer-contact-mini">
+        <div class="footer-meta-item">
+          <span class="footer-meta-label" data-zh="联系电话" data-en="Phone">联系电话</span>
+          <a href="tel:+8617384407292">+86 17384407292</a>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label" data-zh="合作邮箱" data-en="Email">合作邮箱</span>
+          <a href="mailto:contact@bsr-robotics.com">contact@bsr-robotics.com</a>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label" data-zh="实验室地址" data-en="Location">实验室地址</span>
+          <span class="footer-meta-value" data-zh="南京市建邺区贤坤路江岛智立方 E 座 1 楼" data-en="1F, Building E, Jiangdao Zhilifang, Xiankun Rd, Jianye District, Nanjing">南京市建邺区贤坤路江岛智立方 E 座 1 楼</span>
+        </div>
       </div>
     </div>
 
@@ -681,9 +410,16 @@
     </div>
   </div>
 </footer>
+<button type="button" class="back-to-top" id="backToTop" aria-label="返回顶部" title="返回顶部" data-aria-zh="返回顶部" data-aria-en="Back to top">
+  <svg class="btt-ring" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="btt-track" cx="22" cy="22" r="20"/>
+    <circle class="btt-progress" id="bttProgress" cx="22" cy="22" r="20"/>
+  </svg>
+  <span class="btt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/site.js?v=7e418c75"></script>
-  <script src="assets/hero3d.js?v=794de068"></script>
+  <script src="assets/site.js?v=ec08b309"></script>
+  <script src="assets/hero3d.js?v=d6a740f3"></script>
 </body>
 </html>

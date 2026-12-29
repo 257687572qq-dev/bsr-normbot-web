@@ -41,7 +41,7 @@
 :root {
   /* === Typography === */
   --font: "BSR Inter", "BSR Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --mono: "BSR JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono: "BSR JetBrains Mono", "BSR Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Editorial type scale */
   --text-display:  clamp(44px, 5.6vw, 84px);
@@ -105,8 +105,8 @@
   --nav-h:         60px;
   --max-w:         1280px;
   --gutter:        clamp(20px, 4vw, 48px);
-  --section-py:    clamp(112px, 12vw, 192px);
-  --head-gap:      clamp(56px, 6vw, 88px);
+  --section-py:    clamp(64px, 6.2vw, 96px);
+  --head-gap:      clamp(32px, 3.6vw, 48px);
 
   /* === Radii === */
   --radius-ctrl:   12px;
